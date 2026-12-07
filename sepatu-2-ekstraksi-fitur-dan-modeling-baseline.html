@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid) &#8212; Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sepatu-2-ekstraksi-fitur-dan-modeling-baseline';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html" />
+    <link rel="prev" title="Data Understanding &amp; Preprocessing" href="sepatu-1-data-understanding-dan-preprocessing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyek Sains Data - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyek Sains Data - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Proyek Sains Data
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pengantar-analisis-polutan-bangkalan.html">Pengantar Analisis Polutan Kabupaten Bangkalan</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data.html">Ekstraksi Data Kualitas Udara - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data-kecamatan.html">Ekstraksi Data Polutan - Kecamatan Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-preprocessing-ekstraksi-fitur_TSFEL.html">Preprocessing dan Ekstraksi 68 Fitur TSFEL - Tiga Polutan Kecamatan Bangkalan</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="2-business-understanding-bangkalan.html">Business Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-data-understanding-bangkalan.html">Data Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-modeling-kmeans-clustering.html">Modeling - K-Means Clustering pada Gabungan 3 Polutan (204 Fitur TSFEL) &amp; Analisis Multi-Dimensi (203, 74, 37)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uts-pengantar-lulc-kebijakan.html">UTS SIG: Data Understanding &amp; Kebijakan LULC Jawa Timur</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Klasifikasi_Tutupan_Lahan_Multikelas_Jatim.html">Klasifikasi Tutupan Lahan Multikelas Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_lulc_jatim.html">Klasifikasi Penggunaan dan Penutup Lahan Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_tutupan_lahan_6_kelas.html">Klasifikasi Tutupan Lahan 6 Kelas Menggunakan Sentinel-2 dan Random Forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-band-sentinel2a-ekstraksi-fitur.html">UTS SIG: Karakteristik Band Sentinel-2A &amp; Ekstraksi Fitur Spektral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-koleksi-data-dan-pemodelan-ml.html">UTS SIG: Koleksi Data, Eksperimen Machine Learning &amp; Evaluasi Akurasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-visualisasi-spasial-dan-kebijakan.html">UTS SIG: Visualisasi Spasial Google Satelit WMS, Deployment Streamlit &amp; Kebijakan Tata Ruang</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="audio-0-pengantar-silentguard-lab.html">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio-1-business-understanding-silentguard.html">Business Understanding – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-2-data-understanding-ekstraksi-fitur.html">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-4-implementasi-deployment-kesimpulan.html">Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="sepatu-0-pengantar-dan-business-understanding.html">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-4-deployment-webapp-esp32-dan-kesimpulan.html">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fsepatu-2-ekstraksi-fitur-dan-modeling-baseline.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/sepatu-2-ekstraksi-fitur-dan-modeling-baseline.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Ekstraksi Fitur Handcrafted & Modeling Baseline (Model 1.0 & Hybrid)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterasi-1-model-1-0-fitur-warna-rgb-tekstur-glcm-14-fitur">1. Iterasi 1 — Model 1.0: Fitur Warna RGB &amp; Tekstur GLCM (14 Fitur)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-9-fitur-warna-rgb">1.1 Ekstraksi 9 Fitur Warna RGB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-5-fitur-tekstur-glcm">1.2 Ekstraksi 5 Fitur Tekstur GLCM</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-14-fitur-eda">1.3 Eksplorasi 14 Fitur (EDA)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-5-model-baseline-evaluasi-holdout-model-1-0">1.4 Perbandingan 5 Model Baseline &amp; Evaluasi Holdout (Model 1.0)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterasi-2-eksperimen-hybrid-feature-extraction-model-yolo">2. Iterasi 2 — Eksperimen Hybrid Feature Extraction (<code class="docutils literal notranslate"><span class="pre">model.yolo</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kelompok-fitur-yang-diekstrak">2.1 Kelompok Fitur yang Diekstrak</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temuan-penting-terkait-yolo-object-detection-mode-2">2.2 Temuan Penting Terkait YOLO Object Detection (Mode 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-7-model-ml-studi-ablation-e1e6">2.3 Perbandingan 7 Model ML &amp; Studi <em>Ablation</em> (E1–E6)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-kritis-mengapa-fitur-handcrafted-mentok-di-7275">3. Analisis Kritis: Mengapa Fitur <em>Handcrafted</em> Mentok di ~72–75%?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ekstraksi-fitur-handcrafted-modeling-baseline-model-1-0-hybrid">
+<h1>Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)<a class="headerlink" href="#ekstraksi-fitur-handcrafted-modeling-baseline-model-1-0-hybrid" title="Link to this heading">#</a></h1>
+<p>Bab ini mendokumentasikan dua iterasi awal proyek yang berfokus pada <strong>ekstraksi fitur citra tradisional (<em>handcrafted features</em>)</strong> dan klasifikasi menggunakan <strong>Machine Learning klasik</strong>, sebelum proyek beralih ke arsitektur <em>deep learning</em> YOLOv8.</p>
+<hr class="docutils" />
+<section id="iterasi-1-model-1-0-fitur-warna-rgb-tekstur-glcm-14-fitur">
+<h2>1. Iterasi 1 — Model 1.0: Fitur Warna RGB &amp; Tekstur GLCM (14 Fitur)<a class="headerlink" href="#iterasi-1-model-1-0-fitur-warna-rgb-tekstur-glcm-14-fitur" title="Link to this heading">#</a></h2>
+<p>Iterasi pertama (<code class="docutils literal notranslate"><span class="pre">model1.0/citra-sepatu.ipynb</span></code>) dibangun mengikuti spesifikasi PRD tugas dengan acuan rumus matematis dari jurnal <strong>Hallur &amp; Gavade (2025)</strong>, <em>Image feature extraction techniques: A comprehensive review</em>, Franklin Open 12, 100366.</p>
+<section id="ekstraksi-9-fitur-warna-rgb">
+<h3>1.1 Ekstraksi 9 Fitur Warna RGB<a class="headerlink" href="#ekstraksi-9-fitur-warna-rgb" title="Link to this heading">#</a></h3>
+<p>Untuk setiap citra berukuran <span class="math notranslate nohighlight">\(M \times N\)</span> piksel pada tiga kanal warna <span class="math notranslate nohighlight">\(c \in \{R, G, B\}\)</span>, dihitung tiga momen statistik warna:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-center"><p>Persamaan Jurnal</p></th>
+<th class="head text-left"><p>Rumus Matematis</p></th>
+<th class="head text-left"><p>Kolom CSV</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Mean</strong></p></td>
+<td class="text-center"><p>Eq. (2)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mu_c = \frac{1}{M \times N}\sum_{i=1}^{M}\sum_{j=1}^{N} C(i, j)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mean_R</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_G</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Standar Deviasi</strong></p></td>
+<td class="text-center"><p>Eq. (3)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\sigma_c = \sqrt{\frac{1}{N}\sum_{k=1}^{N} (x_k - \mu_c)^2}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">std_R</span></code>, <code class="docutils literal notranslate"><span class="pre">std_G</span></code>, <code class="docutils literal notranslate"><span class="pre">std_B</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Skewness</strong></p></td>
+<td class="text-center"><p>Eq. (4)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\gamma_c = \frac{1}{M \times N}\sum_{i=1}^{M}\sum_{j=1}^{N}\left(\frac{I(i,j) - \mu_c}{\sigma_c}\right)^3\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skew_R</span></code>, <code class="docutils literal notranslate"><span class="pre">skew_G</span></code>, <code class="docutils literal notranslate"><span class="pre">skew_B</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Catatan Implementasi:</strong> Standar deviasi menggunakan pembagi populasi <span class="math notranslate nohighlight">\(N\)</span> (<code class="docutils literal notranslate"><span class="pre">ddof=0</span></code>) dan skewness dihitung tanpa koreksi sampel. Apabila suatu kanal bernilai konstan (<span class="math notranslate nohighlight">\(\sigma_c = 0\)</span>), skewness ditetapkan <code class="docutils literal notranslate"><span class="pre">0.0</span></code> agar tidak menghasilkan <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Hasil tahap ini disimpan ke <code class="docutils literal notranslate"><span class="pre">fitur_warna.csv</span></code> berukuran <strong>(194 baris × 11 kolom)</strong>.</p>
+</div></blockquote>
+</section>
+<section id="ekstraksi-5-fitur-tekstur-glcm">
+<h3>1.2 Ekstraksi 5 Fitur Tekstur GLCM<a class="headerlink" href="#ekstraksi-5-fitur-tekstur-glcm" title="Link to this heading">#</a></h3>
+<p>Dari citra <em>grayscale</em> (<span class="math notranslate nohighlight">\(L = 256\)</span> tingkat keabuan), dibangun <em>Gray-Level Co-occurrence Matrix</em> (<strong>GLCM</strong>) dengan parameter: jarak <span class="math notranslate nohighlight">\(d = 1\)</span>, empat arah sudut <span class="math notranslate nohighlight">\(\theta \in \{0^\circ, 45^\circ, 90^\circ, 135^\circ\}\)</span>, simetris (<code class="docutils literal notranslate"><span class="pre">symmetric=True</span></code>), dan ternormalisasi sehingga <span class="math notranslate nohighlight">\(\sum_i \sum_j P(i, j) = 1\)</span>. Kelima fitur dihitung manual pada tiap sudut lalu dirata-ratakan:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-center"><p>Persamaan Jurnal</p></th>
+<th class="head text-left"><p>Rumus Matematis</p></th>
+<th class="head text-left"><p>Kolom CSV</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Entropy</strong></p></td>
+<td class="text-center"><p>Eq. (5)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-\sum_i\sum_j P(i, j)\log_2 P(i, j)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">entropy</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Contrast</strong></p></td>
+<td class="text-center"><p>Eq. (6)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\sum_i\sum_j (i - j)^2 P(i, j)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">contrast</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Correlation</strong></p></td>
+<td class="text-center"><p>Eq. (7)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\sum_i\sum_j \frac{(i - \mu_i)(j - \mu_j)P(i, j)}{\sigma_i \sigma_j}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">correlation</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Energy (ASM)</strong></p></td>
+<td class="text-center"><p>Eq. (8)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\sum_i\sum_j P(i, j)^2\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Homogeneity</strong></p></td>
+<td class="text-center"><p>Eq. (9)</p></td>
+<td class="text-left"><p>$\sum_i\sum_j \frac{P(i, j)}{1 +</p></td>
+<td class="text-left"><p>i - j</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Mengapa dihitung manual dan bukan langsung memakai <code class="docutils literal notranslate"><span class="pre">graycoprops</span></code>?</strong>
+Hasil <em>sanity check</em> pada citra sampel pertama (<span class="math notranslate nohighlight">\(d=1, \theta=0^\circ\)</span>) membuktikan dua perbedaan definisi antara pustaka <code class="docutils literal notranslate"><span class="pre">scikit-image</span></code> dan jurnal acuan:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-right"><p>Hitungan Manual (Sesuai Jurnal)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">skimage.feature.graycoprops</span></code></p></th>
+<th class="head text-left"><p>Keterangan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">contrast</span></code></p></td>
+<td class="text-right"><p>218,505407</p></td>
+<td class="text-right"><p>218,505407</p></td>
+<td class="text-left"><p>Identik</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span> <span class="pre">(=</span> <span class="pre">ASM)</span></code></p></td>
+<td class="text-right"><p>0,001445</p></td>
+<td class="text-right"><p>0,001445</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">graycoprops('energy')</span></code> menghitung <span class="math notranslate nohighlight">\(\sqrt{\text{ASM}}\)</span>, sedangkan Eq. (8) adalah <span class="math notranslate nohighlight">\(\text{ASM}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">correlation</span></code></p></td>
+<td class="text-right"><p>0,963696</p></td>
+<td class="text-right"><p>0,963696</p></td>
+<td class="text-left"><p>Identik (fallback <code class="docutils literal notranslate"><span class="pre">1.0</span></code> bila <span class="math notranslate nohighlight">\(\sigma_i \sigma_j = 0\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">homogeneity</span></code></p></td>
+<td class="text-right"><p><strong>0,424963</strong></p></td>
+<td class="text-right"><p><strong>0,372190</strong></p></td>
+<td class="text-left"><p>Jurnal memakai penyebut $1 +</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Penggabungan 9 fitur warna dan 5 fitur GLCM menghasilkan <strong><code class="docutils literal notranslate"><span class="pre">fitur_lengkap.csv</span></code></strong> berukuran <strong>(194 baris × 16 kolom: <code class="docutils literal notranslate"><span class="pre">filename</span></code>, 14 fitur, <code class="docutils literal notranslate"><span class="pre">label</span></code>)</strong> dengan <strong>0 missing value</strong>.</p>
+</section>
+<section id="eksplorasi-14-fitur-eda">
+<h3>1.3 Eksplorasi 14 Fitur (EDA)<a class="headerlink" href="#eksplorasi-14-fitur-eda" title="Link to this heading">#</a></h3>
+<p>Perbandingan rata-rata seluruh 14 fitur antara kedua kelas menunjukkan nilai yang sangat berdekatan:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-right"><p>Rata-Rata <code class="docutils literal notranslate"><span class="pre">berantakan</span></code></p></th>
+<th class="head text-right"><p>Rata-Rata <code class="docutils literal notranslate"><span class="pre">tidak_berantakan</span></code></p></th>
+<th class="head text-right"><p>Std Global</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mean_R</span></code> / <code class="docutils literal notranslate"><span class="pre">mean_G</span></code> / <code class="docutils literal notranslate"><span class="pre">mean_B</span></code></p></td>
+<td class="text-right"><p>137,73 / 127,56 / 118,77</p></td>
+<td class="text-right"><p>138,27 / 128,62 / 121,96</p></td>
+<td class="text-right"><p>~18,4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">std_R</span></code> / <code class="docutils literal notranslate"><span class="pre">std_G</span></code> / <code class="docutils literal notranslate"><span class="pre">std_B</span></code></p></td>
+<td class="text-right"><p>58,68 / 59,55 / 59,74</p></td>
+<td class="text-right"><p>56,08 / 59,44 / 61,79</p></td>
+<td class="text-right"><p>~8,5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">entropy</span></code></p></td>
+<td class="text-right"><p>12,304</p></td>
+<td class="text-right"><p>12,390</p></td>
+<td class="text-right"><p>0,586</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">contrast</span></code></p></td>
+<td class="text-right"><p>442,401</p></td>
+<td class="text-right"><p>441,808</p></td>
+<td class="text-right"><p>175,083</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">correlation</span></code></p></td>
+<td class="text-right"><p>0,935</p></td>
+<td class="text-right"><p>0,933</p></td>
+<td class="text-right"><p>0,022</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">homogeneity</span></code></p></td>
+<td class="text-right"><p>0,347</p></td>
+<td class="text-right"><p>0,343</p></td>
+<td class="text-right"><p>0,051</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Terlihat pula multikolinearitas tinggi antar kanal RGB (korelasi <code class="docutils literal notranslate"><span class="pre">mean_R</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_G</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_B</span></code> mendekati 1) dan antara <code class="docutils literal notranslate"><span class="pre">entropy</span></code>–<code class="docutils literal notranslate"><span class="pre">homogeneity</span></code>–<code class="docutils literal notranslate"><span class="pre">contrast</span></code>. Hal ini mengindikasikan sejak awal bahwa statistik warna dan tekstur global saja memiliki tumpang tindih (<em>overlap</em>) yang lebar antar kelas.</p>
+<p><img alt="Matriks Korelasi Pearson 14 Fitur RGB dan GLCM" src="_images/eda_korelasi_14fitur.png" /></p>
+</section>
+<section id="perbandingan-5-model-baseline-evaluasi-holdout-model-1-0">
+<h3>1.4 Perbandingan 5 Model Baseline &amp; Evaluasi Holdout (Model 1.0)<a class="headerlink" href="#perbandingan-5-model-baseline-evaluasi-holdout-model-1-0" title="Link to this heading">#</a></h3>
+<p>Kelima algoritma baseline dievaluasi menggunakan <strong>Stratified Group 5-Fold Cross-Validation</strong> hanya pada data latih (<strong>158 citra, 45 grup</strong>). <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> dibungkus di dalam <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> untuk SVM, Logistic Regression, dan K-NN agar tidak terjadi kebocoran skala antar fold.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Peringkat</p></th>
+<th class="head text-left"><p>Model Baseline</p></th>
+<th class="head text-left"><p>Konfigurasi</p></th>
+<th class="head text-right"><p>Mean Accuracy CV (Train)</p></th>
+<th class="head text-right"><p>Std CV</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>1</strong></p></td>
+<td class="text-left"><p><strong>K-NN (k=5)</strong> <em>(Terbaik)</em></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> + <code class="docutils literal notranslate"><span class="pre">KNeighborsClassifier(5,</span> <span class="pre">weights='distance')</span></code></p></td>
+<td class="text-right"><p><strong>71,38%</strong></p></td>
+<td class="text-right"><p>±6,73%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-left"><p>Extra Trees</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ExtraTreesClassifier(n_estimators=500)</span></code></p></td>
+<td class="text-right"><p>68,47%</p></td>
+<td class="text-right"><p>±6,27%</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-left"><p>Random Forest</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RandomForestClassifier(n_estimators=500)</span></code></p></td>
+<td class="text-right"><p>68,28%</p></td>
+<td class="text-right"><p>±3,48%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-left"><p>SVM (RBF)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> + <code class="docutils literal notranslate"><span class="pre">SVC(C=10,</span> <span class="pre">gamma=0.01)</span></code></p></td>
+<td class="text-right"><p>58,27%</p></td>
+<td class="text-right"><p>±8,63%</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-left"><p>Logistic Regression</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> + <code class="docutils literal notranslate"><span class="pre">LogisticRegression(C=0.5,</span> <span class="pre">max_iter=5000)</span></code></p></td>
+<td class="text-right"><p>57,03%</p></td>
+<td class="text-right"><p>±5,63%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Perbandingan Akurasi CV Lima Model Baseline Model 1.0" src="_images/model10_perbandingan_5model.png" /></p>
+<p><strong>Hasil Tuning (<code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> pada data train) &amp; Evaluasi Holdout (36 citra, 13 grup):</strong></p>
+<ul class="simple">
+<li><p><strong>Extra Trees Tuned</strong>: CV naik dari 68,47% → <strong>69,95%</strong> (<code class="docutils literal notranslate"><span class="pre">max_depth=15,</span> <span class="pre">min_samples_leaf=1,</span> <span class="pre">n_estimators=500</span></code>).</p></li>
+<li><p><strong>K-NN Tuned (Model Final Model 1.0)</strong>: CV naik dari 71,38% → <strong>72,79%</strong> (<code class="docutils literal notranslate"><span class="pre">n_neighbors=11,</span> <span class="pre">p=1</span> <span class="pre">[Manhattan],</span> <span class="pre">weights='distance'</span></code>).</p></li>
+<li><p><strong>Evaluasi Holdout Test (36 citra)</strong>:</p>
+<ul>
+<li><p>K-NN baseline (<code class="docutils literal notranslate"><span class="pre">k=5</span></code>): <strong>83,33%</strong> (30/36 benar)</p></li>
+<li><p><strong>K-NN hasil tuning (model final berdasarkan CV)</strong>: <strong>75,00%</strong> (27/36 benar) — Precision <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> 76,2%, Recall 80,0%, F1 78,0%; Precision <code class="docutils literal notranslate"><span class="pre">tidak_berantakan</span></code> 73,3%, Recall 68,8%, F1 71,0%.</p></li>
+</ul>
+</li>
+<li><p><strong>Eksperimen Opsional HOG &amp; LBP di Model 1.0</strong>: Penambahan vektor HOG mentah (1.778 fitur) justru menurunkan CV K-NN ke <strong>66,23% ± 7,48%</strong> (<em>curse of dimensionality</em>), dan penambahan LBP (24 fitur) menghasilkan CV <strong>60,88% ± 5,78%</strong>.</p></li>
+</ul>
+<p><img alt="Confusion Matrix Model 1.0 pada Data Holdout" src="_images/model10_confusion_matrix.png" /></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="iterasi-2-eksperimen-hybrid-feature-extraction-model-yolo">
+<h2>2. Iterasi 2 — Eksperimen Hybrid Feature Extraction (<code class="docutils literal notranslate"><span class="pre">model.yolo</span></code>)<a class="headerlink" href="#iterasi-2-eksperimen-hybrid-feature-extraction-model-yolo" title="Link to this heading">#</a></h2>
+<p>Untuk menguji apakah penambahan deskriptor bentuk dan tekstur lokal yang teragregasi rapi dapat menembus batas akurasi Model 1.0, dilakukan iterasi kedua (<code class="docutils literal notranslate"><span class="pre">model.yolo/citra-sepatu.ipynb</span></code>) yang memperkaya fitur menjadi <strong>33 fitur baseline</strong> dan merancang <strong>Mode 2 Hybrid YOLO (49 fitur)</strong>.</p>
+<section id="kelompok-fitur-yang-diekstrak">
+<h3>2.1 Kelompok Fitur yang Diekstrak<a class="headerlink" href="#kelompok-fitur-yang-diekstrak" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Kelompok Fitur</p></th>
+<th class="head text-right"><p>Jumlah</p></th>
+<th class="head text-left"><p>Metode &amp; Konfigurasi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>RGB Color</strong></p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-left"><p>Mean, Std (<code class="docutils literal notranslate"><span class="pre">ddof=0</span></code>), Skewness per kanal R, G, B</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>GLCM Texture</strong></p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-left"><p>Energy (ASM), Entropy, Contrast, Correlation, Homogeneity (256 level, <span class="math notranslate nohighlight">\(d=1\)</span>, 4 sudut)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>HOG (Shape/Gradient)</strong></p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">orientations=9,</span> <span class="pre">pixels_per_cell=(8,8),</span> <span class="pre">cells_per_block=(2,2),</span> <span class="pre">L2-Hys</span></code>, dirata-ratakan lintas block lalu dinormalisasi L1 (<code class="docutils literal notranslate"><span class="pre">hog_bin_01..09</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>LBP (Local Texture)</strong></p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">P=8,</span> <span class="pre">R=1,</span> <span class="pre">method='uniform'</span></code> → histogram 10 bin ternormalisasi (<code class="docutils literal notranslate"><span class="pre">lbp_bin_00..09</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Total Mode 1 (Baseline)</strong></p></td>
+<td class="text-right"><p><strong>33</strong></p></td>
+<td class="text-left"><p>Disimpan ke <code class="docutils literal notranslate"><span class="pre">model.yolo/outputs/features/fitur_lengkap.csv</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur.xlsx</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>YOLO Geometric + Spatial (Mode 2)</strong></p></td>
+<td class="text-right"><p>16 <em>(opsional)</em></p></td>
+<td class="text-left"><p>8 fitur geometri bbox (<code class="docutils literal notranslate"><span class="pre">shoe_count</span></code>, area, aspect ratio, confidence) + 8 fitur spasial (nearest-neighbor, pairwise distance, horizontal/vertical alignment, dispersi, overlap IoU)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="temuan-penting-terkait-yolo-object-detection-mode-2">
+<h3>2.2 Temuan Penting Terkait YOLO Object Detection (Mode 2)<a class="headerlink" href="#temuan-penting-terkait-yolo-object-detection-mode-2" title="Link to this heading">#</a></h3>
+<p>Eksperimen ini mengungkap batasan krusial dari pendekatan <em>object detection</em> YOLO pada dataset yang tersedia:</p>
+<ol class="arabic simple">
+<li><p><strong>Model pretrained COCO tidak memiliki kelas <code class="docutils literal notranslate"><span class="pre">shoe</span></code></strong>, sehingga tidak dapat diasumsikan mampu mendeteksi sepatu secara akurat tanpa <em>fine-tuning</em>.</p></li>
+<li><p><strong>Dataset hanya memiliki label tingkat citra (<em>image-level label</em>)</strong>, bukan anotasi <em>bounding box</em> per pasang sepatu, sehingga detektor objek YOLO tidak dapat dilatih di dalam notebook ini.</p></li>
+</ol>
+<p>Oleh karena itu, sesuai prinsip keterbukaan ilmiah, Mode 2 (eksperimen <strong>E4</strong> dan <strong>E6</strong>) secara otomatis ditandai <strong><code class="docutils literal notranslate"><span class="pre">skipped</span></code></strong> alih-alih menghasilkan kolom nol palsu.</p>
+</section>
+<section id="perbandingan-7-model-ml-studi-ablation-e1e6">
+<h3>2.3 Perbandingan 7 Model ML &amp; Studi <em>Ablation</em> (E1–E6)<a class="headerlink" href="#perbandingan-7-model-ml-studi-ablation-e1e6" title="Link to this heading">#</a></h3>
+<p>Tujuh algoritma ML klasik (SVM RBF, Extra Trees, Random Forest, K-NN, Gradient Boosting, LightGBM, Logistic Regression) dibandingkan pada 33 fitur gabungan (split 80/20: 155 train, 39 test):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Eksperimen</p></th>
+<th class="head text-left"><p>Kombinasi Fitur</p></th>
+<th class="head text-right"><p>Jumlah Fitur</p></th>
+<th class="head text-left"><p>Model Terbaik</p></th>
+<th class="head text-right"><p>CV Mean (Default)</p></th>
+<th class="head text-right"><p>CV Mean (Tuned)</p></th>
+<th class="head text-right"><p>Test Accuracy</p></th>
+<th class="head text-center"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>E1</strong></p></td>
+<td class="text-left"><p>RGB + GLCM</p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-left"><p>Extra Trees</p></td>
+<td class="text-right"><p>75,48% ± 8,80%</p></td>
+<td class="text-right"><p>78,06% ± 8,75%</p></td>
+<td class="text-right"><p>66,67%</p></td>
+<td class="text-center"><p>OK</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>E2</strong></p></td>
+<td class="text-left"><p>RGB + GLCM + HOG</p></td>
+<td class="text-right"><p>23</p></td>
+<td class="text-left"><p>Extra Trees</p></td>
+<td class="text-right"><p>74,19% ± 8,66%</p></td>
+<td class="text-right"><p>76,13% ± 8,80%</p></td>
+<td class="text-right"><p>66,67%</p></td>
+<td class="text-center"><p>OK</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>E3</strong></p></td>
+<td class="text-left"><p>RGB + GLCM + LBP</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-left"><p>Extra Trees</p></td>
+<td class="text-right"><p>79,35% ± 8,31%</p></td>
+<td class="text-right"><p>79,35% ± 8,31%</p></td>
+<td class="text-right"><p>71,79%</p></td>
+<td class="text-center"><p>OK</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>E4</strong></p></td>
+<td class="text-left"><p>YOLO Geometric + Spatial</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-center"><p>Skipped</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>E5</strong></p></td>
+<td class="text-left"><p><strong>RGB + GLCM + HOG + LBP</strong></p></td>
+<td class="text-right"><p><strong>33</strong></p></td>
+<td class="text-left"><p><strong>SVM (RBF)</strong></p></td>
+<td class="text-right"><p>75,48% ± 9,26%</p></td>
+<td class="text-right"><p><strong>81,94% ± 10,52%</strong></p></td>
+<td class="text-right"><p><strong>71,79%</strong></p></td>
+<td class="text-center"><p><strong>Terbaik</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>E6</strong></p></td>
+<td class="text-left"><p>Hybrid Lengkap (+ YOLO)</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-center"><p>Skipped</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Hasil Evaluasi Final Eksperimen E5 — SVM (RBF) (<code class="docutils literal notranslate"><span class="pre">C=100,</span> <span class="pre">gamma=0.01</span></code>):</strong></p>
+<ul class="simple">
+<li><p><strong>Test Accuracy</strong>: <strong>71,79%</strong> (28/39 benar; <code class="docutils literal notranslate"><span class="pre">berantakan</span></code>: 16 benar, 4 salah; <code class="docutils literal notranslate"><span class="pre">tidak_berantakan</span></code>: 12 benar, 7 salah).</p></li>
+<li><p><strong>Macro F1-Score</strong>: <strong>71,50%</strong> (<code class="docutils literal notranslate"><span class="pre">berantakan</span></code> F1 = 74,42%, <code class="docutils literal notranslate"><span class="pre">tidak_berantakan</span></code> F1 = 68,57%).</p></li>
+</ul>
+<p><img alt="Confusion Matrix Eksperimen Hybrid E5 (SVM RBF, 33 Fitur)" src="_images/hybrid_confusion_matrix.png" /></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="analisis-kritis-mengapa-fitur-handcrafted-mentok-di-7275">
+<h2>3. Analisis Kritis: Mengapa Fitur <em>Handcrafted</em> Mentok di ~72–75%?<a class="headerlink" href="#analisis-kritis-mengapa-fitur-handcrafted-mentok-di-7275" title="Link to this heading">#</a></h2>
+<p>Hasil dari Model 1.0 (75,00% holdout) dan Eksperimen Hybrid 33 fitur (71,79% test) memberikan wawasan ilmiah yang sangat jelas:</p>
+<ol class="arabic simple">
+<li><p><strong>Warna dan tekstur lantai/rak mendominasi statistik global</strong>: Dua foto dari rak sepatu yang sama—satu tertata rapi, satu berantakan—memiliki palet warna lantai, dinding, dan sepatu yang hampir identik sehingga <code class="docutils literal notranslate"><span class="pre">mean/std/skew</span></code> RGB tidak mampu membedakannya.</p></li>
+<li><p><strong>GLCM, HOG teragregasi, dan LBP bersifat lokal dan kehilangan struktur semantik</strong>: Agregasi histogram global menghilangkan informasi <strong>di mana posisi setiap sepatu relatif terhadap slot rak</strong>, apakah sejajar berpasangan, atau menghadap ke arah acak.</p></li>
+<li><p><strong>Solusi yang dibutuhkan</strong>: Representasi fitur tingkat tinggi (<em>deep semantic features</em>) yang belajar memahami struktur spasial, bentuk objek sepatu, dan pola keteraturan susunan secara menyeluruh—yang menjadi dasar pergeseran paradigma menuju <strong>Model 2.0 (YOLOv8)</strong> pada bab berikutnya.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sepatu-1-data-understanding-dan-preprocessing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data Understanding &amp; Preprocessing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterasi-1-model-1-0-fitur-warna-rgb-tekstur-glcm-14-fitur">1. Iterasi 1 — Model 1.0: Fitur Warna RGB &amp; Tekstur GLCM (14 Fitur)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-9-fitur-warna-rgb">1.1 Ekstraksi 9 Fitur Warna RGB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-5-fitur-tekstur-glcm">1.2 Ekstraksi 5 Fitur Tekstur GLCM</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-14-fitur-eda">1.3 Eksplorasi 14 Fitur (EDA)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-5-model-baseline-evaluasi-holdout-model-1-0">1.4 Perbandingan 5 Model Baseline &amp; Evaluasi Holdout (Model 1.0)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterasi-2-eksperimen-hybrid-feature-extraction-model-yolo">2. Iterasi 2 — Eksperimen Hybrid Feature Extraction (<code class="docutils literal notranslate"><span class="pre">model.yolo</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kelompok-fitur-yang-diekstrak">2.1 Kelompok Fitur yang Diekstrak</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temuan-penting-terkait-yolo-object-detection-mode-2">2.2 Temuan Penting Terkait YOLO Object Detection (Mode 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-7-model-ml-studi-ablation-e1e6">2.3 Perbandingan 7 Model ML &amp; Studi <em>Ablation</em> (E1–E6)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-kritis-mengapa-fitur-handcrafted-mentok-di-7275">3. Analisis Kritis: Mengapa Fitur <em>Handcrafted</em> Mentok di ~72–75%?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Rifqi Fairurrafi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Business Understanding – SilentGuard Lab &#8212; Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'audio-1-business-understanding-silentguard';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab" href="audio-2-data-understanding-ekstraksi-fitur.html" />
+    <link rel="prev" title="Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)" href="audio-0-pengantar-silentguard-lab.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyek Sains Data - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyek Sains Data - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Proyek Sains Data
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pengantar-analisis-polutan-bangkalan.html">Pengantar Analisis Polutan Kabupaten Bangkalan</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data.html">Ekstraksi Data Kualitas Udara - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data-kecamatan.html">Ekstraksi Data Polutan - Kecamatan Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-preprocessing-ekstraksi-fitur_TSFEL.html">Preprocessing dan Ekstraksi 68 Fitur TSFEL - Tiga Polutan Kecamatan Bangkalan</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="2-business-understanding-bangkalan.html">Business Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-data-understanding-bangkalan.html">Data Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-modeling-kmeans-clustering.html">Modeling - K-Means Clustering pada Gabungan 3 Polutan (204 Fitur TSFEL) &amp; Analisis Multi-Dimensi (203, 74, 37)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uts-pengantar-lulc-kebijakan.html">UTS SIG: Data Understanding &amp; Kebijakan LULC Jawa Timur</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Klasifikasi_Tutupan_Lahan_Multikelas_Jatim.html">Klasifikasi Tutupan Lahan Multikelas Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_lulc_jatim.html">Klasifikasi Penggunaan dan Penutup Lahan Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_tutupan_lahan_6_kelas.html">Klasifikasi Tutupan Lahan 6 Kelas Menggunakan Sentinel-2 dan Random Forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-band-sentinel2a-ekstraksi-fitur.html">UTS SIG: Karakteristik Band Sentinel-2A &amp; Ekstraksi Fitur Spektral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-koleksi-data-dan-pemodelan-ml.html">UTS SIG: Koleksi Data, Eksperimen Machine Learning &amp; Evaluasi Akurasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-visualisasi-spasial-dan-kebijakan.html">UTS SIG: Visualisasi Spasial Google Satelit WMS, Deployment Streamlit &amp; Kebijakan Tata Ruang</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="audio-0-pengantar-silentguard-lab.html">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Business Understanding – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-2-data-understanding-ekstraksi-fitur.html">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-4-implementasi-deployment-kesimpulan.html">Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="sepatu-0-pengantar-dan-business-understanding.html">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-2-ekstraksi-fitur-dan-modeling-baseline.html">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-4-deployment-webapp-esp32-dan-kesimpulan.html">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Faudio-1-business-understanding-silentguard.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/audio-1-business-understanding-silentguard.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Business Understanding – SilentGuard Lab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang">1. Latar Belakang</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-tidak-cukup-menggunakan-ambang-desibel-db-sederhana">2. Mengapa Tidak Cukup Menggunakan Ambang Desibel (dB) Sederhana?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-proyek">3. Tujuan Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manfaat-dan-pemangku-kepentingan">4. Manfaat dan Pemangku Kepentingan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-masalah-klasifikasi-dan-konsep-ambang-operasional">5. Definisi Masalah Klasifikasi dan Konsep Ambang Operasional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gambaran-konseptual-6-kelompok-fitur-akustik">6. Gambaran Konseptual 6 Kelompok Fitur Akustik</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ruang-lingkup-dan-tahapan-crisp-dm">7. Ruang Lingkup dan Tahapan CRISP-DM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-business-understanding">8. Kesimpulan Business Understanding</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="business-understanding-silentguard-lab">
+<h1>Business Understanding – SilentGuard Lab<a class="headerlink" href="#business-understanding-silentguard-lab" title="Link to this heading">#</a></h1>
+<section id="latar-belakang">
+<h2>1. Latar Belakang<a class="headerlink" href="#latar-belakang" title="Link to this heading">#</a></h2>
+<p>Laboratorium komputer dan laboratorium riset di lingkungan perguruan tinggi merupakan ruang kerja bersama yang menuntut tingkat konsentrasi tinggi untuk praktikum, pemrograman, diskusi teknis terarah, maupun pengujian sistem. Ketika tingkat kebisingan ruangan meningkat — misalnya akibat percakapan berlebih, keramaian kelompok, atau aktivitas non-praktikum — kualitas fokus mahasiswa, kelancaran penyampaian materi instruktur, serta kenyamanan kerja bersama menurun secara signifikan.</p>
+<p>Selama ini, pengendalian ketertiban suara di laboratorium masih mengandalkan <strong>pengawasan manual</strong> oleh asisten praktikum atau petugas laboratorium. Pendekatan manual memiliki tiga keterbatasan mendasar:</p>
+<ol class="arabic simple">
+<li><p><strong>Bersifat subjektif dan tidak konsisten.</strong> Persepsi “ramai” berbeda antar petugas dan mudah berubah seiring kelelahan atau kesibukan mengawasi kegiatan praktikum.</p></li>
+<li><p><strong>Tidak dapat berjalan kontinu 24/7.</strong> Petugas tidak selalu berada di ruang laboratorium sepanjang jam operasional.</p></li>
+<li><p><strong>Tidak menghasilkan catatan historis.</strong> Pengelola laboratorium tidak memiliki data objektif mengenai kapan jam-jam paling ramai terjadi, berapa lama kondisi gaduh berlangsung, atau apakah peringatan suara efektif menurunkan kebisingan.</p></li>
+</ol>
+<p>Oleh karena itu, dibutuhkan sistem pemantauan kebisingan otomatis berbasis <strong>pemrosesan sinyal audio</strong> dan <strong>pembelajaran mesin (<em>machine learning</em>)</strong> yang mampu mengenali kondisi ruangan tenang (<em>non-berisik</em>) dan gaduh (<em>berisik</em>) secara <em>real-time</em>, memberikan peringatan bertahap secara sopan, serta merekam jejak kejadian keramaian untuk keperluan evaluasi dan riset lanjutan.</p>
+</section>
+<section id="mengapa-tidak-cukup-menggunakan-ambang-desibel-db-sederhana">
+<h2>2. Mengapa Tidak Cukup Menggunakan Ambang Desibel (dB) Sederhana?<a class="headerlink" href="#mengapa-tidak-cukup-menggunakan-ambang-desibel-db-sederhana" title="Link to this heading">#</a></h2>
+<p>Secara intuitif, pemantauan kebisingan sering dianggap cukup menggunakan pengukur volume sederhana (misalnya menyalakan alarm jika amplitudo melewati ambang desibel tertentu). Dalam praktik ruangan laboratorium, pendekatan berbasis volume tunggal saja <strong>rentan gagal</strong> karena beberapa faktor akustik:</p>
+<ul class="simple">
+<li><p><strong>Derau latar stasioner (<em>stationary noise</em>).</strong> Pendingin ruangan (AC), kipas server, dan proyektor menghasilkan tingkat energi desibel yang cukup konstan sepanjang hari. Mikrofon yang diletakkan dekat AC dapat mencatat dB tinggi meskipun ruangan sebenarnya sepi.</p></li>
+<li><p><strong>Sensitivitas perangkat dan jarak mikrofon.</strong> Mikrofon berbeda (laptop, webcam, mikrofon eksternal) memiliki <em>gain</em> dan respons frekuensi yang berbeda pula. Percakapan gaduh di ujung ruangan mungkin memiliki dB puncak yang mirip dengan dengungan AC dekat mikrofon.</p></li>
+<li><p><strong>Impuls sesaat (<em>transient spikes</em>).</strong> Suara benda jatuh, kursi tergeser, atau batuk tunggal dapat melampaui ambang dB sesaat, memicu alarm palsu (<em>false alarm</em>) yang justru mengganggu suasana laboratorium.</p></li>
+</ul>
+<p>Pendekatan <em>machine learning</em> berbasis <strong>fitur akustik multidomain</strong> menyelesaikan persoalan tersebut dengan membedakan <strong>tekstur, spektrum frekuensi, dinamika naik-turun energi, dan pola vokal percakapan</strong> dari derau latar ruangan yang stasioner.</p>
+</section>
+<section id="tujuan-proyek">
+<h2>3. Tujuan Proyek<a class="headerlink" href="#tujuan-proyek" title="Link to this heading">#</a></h2>
+<p>Proyek <strong>SilentGuard Lab</strong> dirancang untuk mencapai lima tujuan utama yang terukur:</p>
+<ol class="arabic simple">
+<li><p><strong>Membangun model klasifikasi biner audio laboratorium yang akurat dan stabil</strong> untuk membedakan rekaman kelas <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> (tenang) dan <code class="docutils literal notranslate"><span class="pre">berisik</span></code> (ramai/gaduh), dengan target presisi tinggi agar meminimalkan <em>false alarm</em> saat ruangan tenang.</p></li>
+<li><p><strong>Merancang representasi fitur akustik yang tangguh terhadap variasi volume (<em>volume-invariant</em>)</strong> dengan memadukan energi RMS-dB, fitur spektral, 20 koefisien MFCC, <em>noise-floor</em> Mel, <em>spectral contrast</em>, dan fitur rasio dinamis.</p></li>
+<li><p><strong>Mengevaluasi perkembangan model secara bertingkat dan objektif</strong> dari model tunggal (SVM RBF pada Model 1.0 dan 2.0) hingga arsitektur <em>Soft Voting Ensemble</em> (Model 3.0) serta eksperimen pembanding (Model 4.0 dan 5.0), menggunakan pengujian <em>holdout</em>, <em>Stratified 5-Fold Cross-Validation</em>, dan validasi segmen 5 detik berbasis grup.</p></li>
+<li><p><strong>Mengimplementasikan sistem pemantauan web <em>real-time</em> yang responsif dan ramah privasi</strong>, dengan latensi inferensi jauh di bawah 1 detik, penangkapan audio non-blocking melalui <code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code>, tanpa menyimpan berkas rekaman suara pengguna ke disk atau layanan pihak ketiga, serta dilengkapi mesin alarm berhisteresis dua tingkat.</p></li>
+<li><p><strong>Menyediakan modul tata kelola admin dan perekaman telemetri kejadian keramaian</strong> agar pengelola lab dapat menyesuaikan ambang alarm dan sensitivitas mikrofon secara langsung serta mengekspor riwayat 21 atribut kejadian ke format CSV.</p></li>
+</ol>
+</section>
+<section id="manfaat-dan-pemangku-kepentingan">
+<h2>4. Manfaat dan Pemangku Kepentingan<a class="headerlink" href="#manfaat-dan-pemangku-kepentingan" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pemangku Kepentingan</p></th>
+<th class="head text-left"><p>Manfaat Utama</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Pengelola &amp; Asisten Laboratorium</strong></p></td>
+<td class="text-left"><p>Mendapatkan alat bantu pengawasan ketenangan ruang secara otomatis, objektif, dan kontinu, lengkap dengan kendali ambang alarm tanpa perlu mengubah kode.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Mahasiswa &amp; Peserta Praktikum</strong></p></td>
+<td class="text-left"><p>Mendapatkan suasana praktikum yang lebih kondusif serta pengingat visual dan suara bertahap sebelum ruangan menjadi terlalu gaduh.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Dosen Pengampu &amp; Institusi</strong></p></td>
+<td class="text-left"><p>Memperoleh data historis objektif (CSV) mengenai pola kepadatan dan intensitas kebisingan laboratorium per hari dan jam operasional.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Peneliti &amp; Tim Pengembang</strong></p></td>
+<td class="text-left"><p>Memperoleh <em>pipeline</em> sains data akustik yang dapat direproduksi, tolok ukur perbandingan lintas model, serta data kejadian (<em>crowd events</em>) untuk riset lanjutan.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="definisi-masalah-klasifikasi-dan-konsep-ambang-operasional">
+<h2>5. Definisi Masalah Klasifikasi dan Konsep Ambang Operasional<a class="headerlink" href="#definisi-masalah-klasifikasi-dan-konsep-ambang-operasional" title="Link to this heading">#</a></h2>
+<p>Secara pemodelan, masalah dirumuskan sebagai <strong>klasifikasi biner terawasi (<em>supervised binary classification</em>)</strong>:</p>
+<ul class="simple">
+<li><p><strong>Kelas <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>):</strong> Kondisi laboratorium yang relatif sunyi/tenang, didominasi keheningan ruangan atau derau stasioner berintensitas rendah (dengung AC, kipas komputer).</p></li>
+<li><p><strong>Kelas <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">berisik</span></code>):</strong> Kondisi laboratorium yang ramai/gaduh dengan aktivitas percakapan, kerumunan suara vokal, atau gangguan latar yang tinggi dan fluktuatif.</p></li>
+</ul>
+<p>Model menghasilkan keluaran kontinu berupa <strong>probabilitas kebisingan</strong> <span class="math notranslate nohighlight">\(P(\text{berisik} \mid \mathbf{x}) \in [0, 1]\)</span>, yang pada tampilan antarmuka web dikonversi menjadi <strong>skor keramaian (0%–100%)</strong>.</p>
+<p>Hal penting dalam desain <strong>SilentGuard Lab</strong> adalah <strong>pemisahan yang tegas antara ambang klasifikasi model dan ambang pemicuan alarm operasional</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Lapisan Keputusan</p></th>
+<th class="head text-center"><p>Nilai Bawaan</p></th>
+<th class="head text-left"><p>Peran dalam Sistem</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Deteksi Model (Model 3.0)</strong></p></td>
+<td class="text-center"><p><strong>50% (<span class="math notranslate nohighlight">\(P \ge 0{,}50\)</span>)</strong></p></td>
+<td class="text-left"><p>Batas klasifikasi biner internal model (<code class="docutils literal notranslate"><span class="pre">berisik</span></code> vs <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>). Ditampilkan sebagai indikator deteksi pada dashboard, terpisah dari pemicuan bunyi alarm.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Ambang Peringatan 1</strong></p></td>
+<td class="text-center"><p><strong>60%</strong> <em>(dapat diatur admin 10–100%)</em></p></td>
+<td class="text-left"><p>Memutar audio peringatan pertama (<code class="docutils literal notranslate"><span class="pre">alarm60%.mp3</span></code>) secara santun setelah skor bertahan melewati jeda konfirmasi (<em>confirm delay</em>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Ambang Peringatan 2</strong></p></td>
+<td class="text-center"><p><strong>75%</strong> <em>(dapat diatur admin 10–100%)</em></p></td>
+<td class="text-left"><p>Memutar audio peringatan kedua (<code class="docutils literal notranslate"><span class="pre">alarm80%.mp3</span></code>) dengan prioritas interupsi tinggi dan indikator visual merah tegas saat ruangan sangat ramai.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pemisahan ini memungkinkan model tetap terkalibrasi secara statistik pada <span class="math notranslate nohighlight">\(\tau = 0{,}50\)</span>, sementara pengelola lab memiliki keleluasaan menyesuaikan tingkat kepekaan alarm terhadap karakteristik akustik tiap ruangan.</p>
+</section>
+<section id="gambaran-konseptual-6-kelompok-fitur-akustik">
+<h2>6. Gambaran Konseptual 6 Kelompok Fitur Akustik<a class="headerlink" href="#gambaran-konseptual-6-kelompok-fitur-akustik" title="Link to this heading">#</a></h2>
+<p>Untuk mengubah sinyal audio mentah (22.050 sampel per detik) menjadi representasi numerik yang dapat dipelajari algoritma <em>machine learning</em>, setiap audio diringkas menjadi <strong>107 fitur numerik</strong> yang terbagi ke dalam enam kelompok utama:</p>
+<ol class="arabic simple">
+<li><p><strong>Energi RMS dalam Skala Desibel (10 fitur):</strong> Menangkap keras-lemahnya suara pada berbagai persentil (<span class="math notranslate nohighlight">\(P_5, P_{10}, P_{25}, P_{50}, P_{75}, P_{90}, P_{95}\)</span>), rentang dinamika (<span class="math notranslate nohighlight">\(D = P_{95} - P_5\)</span>), estimasi <em>Signal-to-Noise Ratio</em> (<span class="math notranslate nohighlight">\(\text{SNR}_{\text{est}} = P_{95} - P_{10}\)</span>), dan simpangan baku energi.</p></li>
+<li><p><strong>Deskriptor Spektral per Frame (15 fitur):</strong> Mengukur warna dan tekstur frekuensi melalui <em>Spectral Flatness</em>, <em>Spectral Centroid</em>, <em>Zero-Crossing Rate</em> (ZCR), <em>Spectral Bandwidth</em>, dan <em>Spectral Rolloff</em> — masing-masing dihitung pada rata-rata, standar deviasi, dan bagian paling sunyi (<em>20% quiet-frame</em>).</p></li>
+<li><p><strong>20 Koefisien MFCC / Timbre (60 fitur):</strong> <em>Mel-Frequency Cepstral Coefficients</em> memetakan spektrum energi ke skala Mel yang meniru persepsi pendengaran manusia, sangat efektif menangkap karakteristik suara percakapan manusia. Setiap koefisien dirangkum dalam mean, std, dan nilai <em>quiet-frame</em>.</p></li>
+<li><p><strong>Noise-Floor Mel Band (8 fitur):</strong> Rata-rata energi pada 8 kelompok pita Mel yang diambil khusus pada 20% <em>frame</em> tersunyi untuk memetakan profil lantai derau ruangan.</p></li>
+<li><p><strong>Spectral Contrast (7 fitur):</strong> Mengukur selisih energi antara puncak spektrum (<em>peak</em>) dan lembah spektrum (<em>valley</em>) pada 7 sub-pita frekuensi — membedakan suara harmonik/vokal (kontras tinggi) dari derau datar (<em>white/pink noise</em> ber-kontras rendah).</p></li>
+<li><p><strong>Rasio Dinamis Invarian-Volume (7 fitur baru Model 3.0):</strong> Tujuh fitur turunan berbasis perbandingan (seperti <code class="docutils literal notranslate"><span class="pre">dyn_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">snr_dyn_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">hf_energy_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">cent_bw_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">roll_cent_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">flat_cent_prod</span></code>, dan <code class="docutils literal notranslate"><span class="pre">snr_ratio_p95_p5</span></code>) yang menjaga daya pisah antara percakapan ramai dan derau datar meskipun jarak sumber suara ke mikrofon berubah-ubah.</p></li>
+</ol>
+</section>
+<section id="ruang-lingkup-dan-tahapan-crisp-dm">
+<h2>7. Ruang Lingkup dan Tahapan CRISP-DM<a class="headerlink" href="#ruang-lingkup-dan-tahapan-crisp-dm" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Tahap CRISP-DM</p></th>
+<th class="head text-left"><p>Aktivitas yang Dikerjakan dalam Proyek SilentGuard Lab</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>1. Business Understanding</strong></p></td>
+<td class="text-left"><p>Analisis masalah kebisingan lab, penetapan metrik keberhasilan (presisi tinggi / 0 <em>false alarm</em>, latensi &lt; 1 dtk), serta spesifikasi sistem pemantauan &amp; panel admin.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2. Data Understanding</strong></p></td>
+<td class="text-left"><p>Pengumpulan korpus 200–201 rekaman MP3 laboratorium Universitas Trunojoyo Madura (kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>), EDA durasi &amp; waveform, serta audit duplikasi MD5 &amp; kemiripan Mel.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3. Data Preparation</strong></p></td>
+<td class="text-left"><p>Penyeragaman sinyal audio menjadi mono <em>float32</em> 22.050 Hz, transformasi STFT (<span class="math notranslate nohighlight">\(N_{\text{FFT}}=2048\)</span>, <em>hop</em>=512), ekstraksi 107 fitur akustik, serta pembagian data terstratifikasi 80:20 dan 1.197 segmen 5 detik.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>4. Modeling</strong></p></td>
+<td class="text-left"><p>Eksperimen bertingkat Model 1.0 → Model 2.0 → <strong>Model 3.0 (Soft Voting Ensemble SVM + LightGBM + Extra Trees)</strong> → Model 4.0 &amp; 5.0 (Pure SVM RBF pembanding), dengan <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> + <code class="docutils literal notranslate"><span class="pre">SelectKBest</span></code> internal.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>5. Evaluation</strong></p></td>
+<td class="text-left"><p>Evaluasi <em>holdout</em> (Akurasi, Precision, Recall, F1, Confusion Matrix), <em>Stratified 5-Fold CV</em>, validasi segmen 5 detik berbasis <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code>, serta analisis kasus batas (<code class="docutils literal notranslate"><span class="pre">24-168_Berisik2.mp3</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>6. Deployment</strong></p></td>
+<td class="text-left"><p>Integrasi Model 3.0 ke aplikasi web Next.js + FastAPI + SQLite, <code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code> 60 FPS, <code class="docutils literal notranslate"><span class="pre">Alarm</span> <span class="pre">State</span> <span class="pre">Machine</span></code> histeresis 2 tingkat, Panel Admin &amp; ekspor CSV 21 atribut, uji paritas otomatis, dan containerisasi Docker Compose (port 8007).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="kesimpulan-business-understanding">
+<h2>8. Kesimpulan Business Understanding<a class="headerlink" href="#kesimpulan-business-understanding" title="Link to this heading">#</a></h2>
+<p>Masalah kebisingan di laboratorium tidak cukup ditangani secara manual ataupun dengan pengukur desibel sederhana karena sifat derau ruangan yang stasioner dan variasi perangkat mikrofon. Dengan memformulasikan masalah sebagai klasifikasi biner berbasis <strong>107 fitur akustik</strong> yang dipadukan dengan arsitektur <em>ensemble</em> terkalibrasi, sistem <strong>SilentGuard Lab</strong> tidak hanya mampu mendeteksi keramaian secara akurat, tetapi juga memisahkan batas deteksi statistik dari ambang peringatan operasional sehingga ramah digunakan di lingkungan akademik. Rincian data mentah, eksplorasi sinyal, dan proses ekstraksi 107 fitur dibahas pada bab berikutnya: <strong><a class="reference internal" href="audio-2-data-understanding-ekstraksi-fitur.html"><span class="std std-doc">Data Understanding &amp; Ekstraksi 107 Fitur Akustik</span></a></strong>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="audio-0-pengantar-silentguard-lab.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="audio-2-data-understanding-ekstraksi-fitur.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang">1. Latar Belakang</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-tidak-cukup-menggunakan-ambang-desibel-db-sederhana">2. Mengapa Tidak Cukup Menggunakan Ambang Desibel (dB) Sederhana?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-proyek">3. Tujuan Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manfaat-dan-pemangku-kepentingan">4. Manfaat dan Pemangku Kepentingan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-masalah-klasifikasi-dan-konsep-ambang-operasional">5. Definisi Masalah Klasifikasi dan Konsep Ambang Operasional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gambaran-konseptual-6-kelompok-fitur-akustik">6. Gambaran Konseptual 6 Kelompok Fitur Akustik</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ruang-lingkup-dan-tahapan-crisp-dm">7. Ruang Lingkup dan Tahapan CRISP-DM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-business-understanding">8. Kesimpulan Business Understanding</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Rifqi Fairurrafi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

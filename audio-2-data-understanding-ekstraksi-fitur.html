@@ -1,0 +1,1510 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab &#8212; Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'audio-2-data-understanding-ekstraksi-fitur';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab" href="audio-3-modeling-evaluasi-evolusi-model.html" />
+    <link rel="prev" title="Business Understanding – SilentGuard Lab" href="audio-1-business-understanding-silentguard.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyek Sains Data - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyek Sains Data - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Proyek Sains Data
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pengantar-analisis-polutan-bangkalan.html">Pengantar Analisis Polutan Kabupaten Bangkalan</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data.html">Ekstraksi Data Kualitas Udara - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data-kecamatan.html">Ekstraksi Data Polutan - Kecamatan Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-preprocessing-ekstraksi-fitur_TSFEL.html">Preprocessing dan Ekstraksi 68 Fitur TSFEL - Tiga Polutan Kecamatan Bangkalan</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="2-business-understanding-bangkalan.html">Business Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-data-understanding-bangkalan.html">Data Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-modeling-kmeans-clustering.html">Modeling - K-Means Clustering pada Gabungan 3 Polutan (204 Fitur TSFEL) &amp; Analisis Multi-Dimensi (203, 74, 37)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uts-pengantar-lulc-kebijakan.html">UTS SIG: Data Understanding &amp; Kebijakan LULC Jawa Timur</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Klasifikasi_Tutupan_Lahan_Multikelas_Jatim.html">Klasifikasi Tutupan Lahan Multikelas Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_lulc_jatim.html">Klasifikasi Penggunaan dan Penutup Lahan Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_tutupan_lahan_6_kelas.html">Klasifikasi Tutupan Lahan 6 Kelas Menggunakan Sentinel-2 dan Random Forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-band-sentinel2a-ekstraksi-fitur.html">UTS SIG: Karakteristik Band Sentinel-2A &amp; Ekstraksi Fitur Spektral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-koleksi-data-dan-pemodelan-ml.html">UTS SIG: Koleksi Data, Eksperimen Machine Learning &amp; Evaluasi Akurasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-visualisasi-spasial-dan-kebijakan.html">UTS SIG: Visualisasi Spasial Google Satelit WMS, Deployment Streamlit &amp; Kebijakan Tata Ruang</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="audio-0-pengantar-silentguard-lab.html">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="audio-1-business-understanding-silentguard.html">Business Understanding – SilentGuard Lab</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-4-implementasi-deployment-kesimpulan.html">Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="sepatu-0-pengantar-dan-business-understanding.html">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-2-ekstraksi-fitur-dan-modeling-baseline.html">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-4-deployment-webapp-esp32-dan-kesimpulan.html">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Faudio-2-data-understanding-ekstraksi-fitur.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/audio-2-data-understanding-ekstraksi-fitur.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Data Understanding & Ekstraksi 107 Fitur Akustik – SilentGuard Lab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-notebook">Tujuan Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-pustaka-dan-konfigurasi">1. Import Pustaka dan Konfigurasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profil-dataset-audio-kebijakan-data-cleaning">2. Profil Dataset Audio &amp; Kebijakan Data Cleaning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-kebijakan-data-cleaning-model-1-0-vs-model-2-0-3-0">Evaluasi Kebijakan <em>Data Cleaning</em> (Model 1.0 vs Model 2.0 &amp; 3.0)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-audio-nyata-waveform-mel-spectrogram-dan-energi-rms-db">3. Visualisasi Sinyal Audio Nyata (Waveform, Mel-Spectrogram, dan Energi RMS-dB)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-matematis-implementasi-ekstraksi-107-fitur-akustik">4. Rumus Matematis &amp; Implementasi Ekstraksi 107 Fitur Akustik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-kunci-ekstraksi-fitur">Rumus Kunci Ekstraksi Fitur</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifikasi-kualitas-tabel-fitur-200-file-107-fitur">5. Verifikasi Kualitas Tabel Fitur (200 File × 107 Fitur)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-daya-pembeda-fitur-anova-f-score-visualisasi">6. Analisis Daya Pembeda Fitur (ANOVA F-Score &amp; Visualisasi)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribusi-top-4-fitur-profil-8-noise-floor-mel-band-antar-kelas">6.1 Distribusi Top-4 Fitur &amp; Profil 8 Noise-Floor Mel Band Antar Kelas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-korelasi-spearman-antar-fitur-teratas">6.2 Heatmap Korelasi Spearman Antar Fitur Teratas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-data-understanding-ekstraksi-fitur">7. Ringkasan Data Understanding &amp; Ekstraksi Fitur</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="data-understanding-ekstraksi-107-fitur-akustik-silentguard-lab">
+<h1>Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab<a class="headerlink" href="#data-understanding-ekstraksi-107-fitur-akustik-silentguard-lab" title="Link to this heading">#</a></h1>
+<p>Notebook ini mendokumentasikan tahap <strong>Data Understanding</strong> dan <strong>Data Preparation / Feature Extraction</strong> pada proyek <strong>SilentGuard Lab</strong> (klasifikasi kebisingan laboratorium berbasis audio).</p>
+<section id="tujuan-notebook">
+<h2>Tujuan Notebook<a class="headerlink" href="#tujuan-notebook" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Mengenali karakteristik dataset audio laboratorium (200 rekaman MP3 seimbang: 100 <code class="docutils literal notranslate"><span class="pre">berisik</span></code> dan 100 <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>) serta kebijakan <em>data cleaning</em> lintas generasi model.</p></li>
+<li><p>Memvisualisasikan sinyal audio nyata (<em>waveform</em>, <em>Mel-spectrogram</em>, dan profil energi RMS-dB).</p></li>
+<li><p>Menjelaskan dan mengimplementasikan fungsi ekstraksi <strong>107 fitur akustik</strong> yang digunakan secara identik pada tahap <em>training</em> (Model 3.0) maupun <em>production inference</em> (<code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code>).</p></li>
+<li><p>Memverifikasi kualitas tabel fitur (<code class="docutils literal notranslate"><span class="pre">output_fitur_berisik.csv</span></code>): kelengkapan kolom, <em>missing value</em>, dan nilai tak hingga (<em>infinity</em>).</p></li>
+<li><p>Menganalisis daya pembeda tiap fitur menggunakan uji <strong>ANOVA F-score</strong>, <em>boxplot</em> distribusi fitur teratas, profil 8 <em>Noise-Floor Mel Band</em>, dan <em>heatmap</em> korelasi Spearman.</p></li>
+</ol>
+<blockquote>
+<div><p><strong>Catatan Reproduksibilitas:</strong> Seluruh path menggunakan jalur relatif <code class="docutils literal notranslate"><span class="pre">../data/audio/</span></code> agar notebook dapat dijalankan ulang secara mandiri di dalam struktur Jupyter Book ini.</p>
+</div></blockquote>
+</section>
+<section id="import-pustaka-dan-konfigurasi">
+<h2>1. Import Pustaka dan Konfigurasi<a class="headerlink" href="#import-pustaka-dan-konfigurasi" title="Link to this heading">#</a></h2>
+<p>Pustaka utama yang digunakan pada tahap eksplorasi dan ekstraksi fitur:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">librosa</span></code>, membaca file audio MP3 menjadi array mono <em>float32</em> (22.050 Hz) serta menghitung STFT, RMS, spektral, MFCC, dan <em>spectral contrast</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, pengolahan numerik dan manipulasi tabel fitur.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">seaborn</span></code>, visualisasi sinyal, distribusi fitur, dan korelasi.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> (<code class="docutils literal notranslate"><span class="pre">f_classif</span></code>), pemeringkatan daya pembeda fitur berbasis ANOVA F-score.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">librosa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">librosa.display</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">f_classif</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1"># Konfigurasi standar sinyal &amp; jalur data</span>
+<span class="n">SR</span> <span class="o">=</span> <span class="mi">22050</span>
+<span class="n">N_FFT</span> <span class="o">=</span> <span class="mi">2048</span>
+<span class="n">HOP_LENGTH</span> <span class="o">=</span> <span class="mi">512</span>
+<span class="n">MODEL3_FEATURE_COUNT</span> <span class="o">=</span> <span class="mi">107</span>
+
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;../data/audio&quot;</span><span class="p">)</span>
+<span class="n">FEATURE_CSV</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;output_fitur_berisik.csv&quot;</span>
+<span class="n">SEGMENT_CSV</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;output_fitur_segmen_berisik.csv&quot;</span>
+<span class="n">SAMPLE_MP3</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;sample_berisik.mp3&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Konfigurasi siap.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sample Rate (SR) : </span><span class="si">{</span><span class="n">SR</span><span class="si">}</span><span class="s2"> Hz | N_FFT: </span><span class="si">{</span><span class="n">N_FFT</span><span class="si">}</span><span class="s2"> | Hop: </span><span class="si">{</span><span class="n">HOP_LENGTH</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset Fitur    : </span><span class="si">{</span><span class="n">FEATURE_CSV</span><span class="si">}</span><span class="s2"> (ada=</span><span class="si">{</span><span class="n">FEATURE_CSV</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset Segmen   : </span><span class="si">{</span><span class="n">SEGMENT_CSV</span><span class="si">}</span><span class="s2"> (ada=</span><span class="si">{</span><span class="n">SEGMENT_CSV</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sampel Audio MP3 : </span><span class="si">{</span><span class="n">SAMPLE_MP3</span><span class="si">}</span><span class="s2"> (ada=</span><span class="si">{</span><span class="n">SAMPLE_MP3</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Konfigurasi siap.
+Sample Rate (SR) : 22050 Hz | N_FFT: 2048 | Hop: 512
+Dataset Fitur    : ..\data\audio\output_fitur_berisik.csv (ada=True)
+Dataset Segmen   : ..\data\audio\output_fitur_segmen_berisik.csv (ada=True)
+Sampel Audio MP3 : ..\data\audio\sample_berisik.mp3 (ada=True)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="profil-dataset-audio-kebijakan-data-cleaning">
+<h2>2. Profil Dataset Audio &amp; Kebijakan Data Cleaning<a class="headerlink" href="#profil-dataset-audio-kebijakan-data-cleaning" title="Link to this heading">#</a></h2>
+<p>Dataset utama dikumpulkan langsung dari lingkungan laboratorium <strong>Universitas Trunojoyo Madura</strong> oleh berbagai responden mahasiswa dalam format <code class="docutils literal notranslate"><span class="pre">.mp3</span></code> (diseragamkan menjadi sinyal mono <em>float32</em> pada <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Atribut Dataset</p></th>
+<th class="head text-left"><p>Keterangan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Sumber Rekaman</strong></p></td>
+<td class="text-left"><p>Rekaman langsung suasana laboratorium Universitas Trunojoyo Madura</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Kelas Target</strong></p></td>
+<td class="text-left"><p>Biner: <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> (tenang/sunyi) dan <code class="docutils literal notranslate"><span class="pre">berisik</span></code> (ramai/gaduh)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Jumlah File Model 3.0</strong></p></td>
+<td class="text-left"><p><strong>200 file</strong> seimbang (100 <code class="docutils literal notranslate"><span class="pre">berisik</span></code>, 100 <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Jumlah Segmen 5 Detik</strong></p></td>
+<td class="text-left"><p><strong>1.197 segmen</strong> dari 199 file (1 file berdurasi &lt; 5 detik dilewati pada uji segmen)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Format Pemrosesan</strong></p></td>
+<td class="text-left"><p>Mono, <code class="docutils literal notranslate"><span class="pre">float32</span></code>, <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span>, STFT (<span class="math notranslate nohighlight">\(N_{\text{FFT}}=2048\)</span>, <em>hop</em>=512)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="evaluasi-kebijakan-data-cleaning-model-1-0-vs-model-2-0-3-0">
+<h3>Evaluasi Kebijakan <em>Data Cleaning</em> (Model 1.0 vs Model 2.0 &amp; 3.0)<a class="headerlink" href="#evaluasi-kebijakan-data-cleaning-model-1-0-vs-model-2-0-3-0" title="Link to this heading">#</a></h3>
+<p>Pada tahap audit kualitas awal (<strong>Model 1.0</strong>), dilakukan pemeriksaan <em>checksum</em> MD5 dan jarak kemiripan <em>Mel-spectrogram</em> lintas label yang membuang 32 file duplikat/konflik label sehingga tersisa 169 file (85 berisik, 84 non-berisik). Namun karena korpus audio relatif kecil, pembuangan agresif tersebut justru <strong>mengurangi keragaman akustik alami laboratorium</strong> dan menurunkan akurasi <em>holdout</em> menjadi 91,18%.</p>
+<p>Oleh sebab itu, mulai <strong>Model 2.0</strong> dan <strong>Model 3.0</strong>, seluruh sampel dipertahankan tanpa pembuangan agresif (200 file seimbang pada Model 3.0), sementara potensi <em>overfitting</em> dan redundansi fitur ditangani melalui <strong>standardisasi (<code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>)</strong>, <strong>seleksi fitur internal (<code class="docutils literal notranslate"><span class="pre">SelectKBest</span></code>)</strong>, serta <strong>penggabungan tiga algoritma (<em>Soft Voting Ensemble</em>)</strong>.</p>
+<p>Sel berikut memuat tabel hasil ekstraksi fitur Model 3.0 (<code class="docutils literal notranslate"><span class="pre">output_fitur_berisik.csv</span></code>) dan memeriksa kondisi datanya.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">FEATURE_CSV</span><span class="p">)</span>
+<span class="n">df_seg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">SEGMENT_CSV</span><span class="p">)</span>
+
+<span class="n">FEATURES</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;file&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== RINGKASAN DATASET FITUR MODEL 3.0 ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimensi tabel file-level   : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> baris x </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> kolom&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Jumlah fitur numerik       : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">FEATURES</span><span class="p">)</span><span class="si">}</span><span class="s2"> fitur&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimensi tabel segmen 5 dtk : </span><span class="si">{</span><span class="n">df_seg</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> segmen dari </span><span class="si">{</span><span class="n">df_seg</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> file unik&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Distribusi kelas (file-level):&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">&quot;jumlah_file&quot;</span><span class="p">))</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">&quot;file&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;rmsdb_p50&quot;</span><span class="p">,</span> <span class="s2">&quot;rmsdb_p95&quot;</span><span class="p">,</span> <span class="s2">&quot;dyn_range&quot;</span><span class="p">,</span> <span class="s2">&quot;snr_est&quot;</span><span class="p">,</span> <span class="s2">&quot;mfcc1_mean&quot;</span><span class="p">,</span> <span class="s2">&quot;dyn_ratio&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== RINGKASAN DATASET FITUR MODEL 3.0 ===
+Dimensi tabel file-level   : 200 baris x 109 kolom
+Jumlah fitur numerik       : 107 fitur
+Dimensi tabel segmen 5 dtk : 1197 segmen dari 199 file unik
+
+Distribusi kelas (file-level):
+             jumlah_file
+label                   
+berisik              100
+non-berisik          100
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>file</th>
+      <th>label</th>
+      <th>rmsdb_p50</th>
+      <th>rmsdb_p95</th>
+      <th>dyn_range</th>
+      <th>snr_est</th>
+      <th>mfcc1_mean</th>
+      <th>dyn_ratio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>24-003 berisik (1).mp3</td>
+      <td>berisik</td>
+      <td>-33.106194</td>
+      <td>-25.319118</td>
+      <td>16.919296</td>
+      <td>15.403318</td>
+      <td>-127.926353</td>
+      <td>3.267469</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>24-003 berisik (2).mp3</td>
+      <td>berisik</td>
+      <td>-27.804252</td>
+      <td>-19.384598</td>
+      <td>30.822870</td>
+      <td>24.509190</td>
+      <td>-124.179604</td>
+      <td>3.100734</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>24-003 berisik (3).mp3</td>
+      <td>berisik</td>
+      <td>-33.998390</td>
+      <td>-21.498864</td>
+      <td>30.516117</td>
+      <td>27.628106</td>
+      <td>-150.787491</td>
+      <td>3.003508</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>24-003 sunyi 2.mp3</td>
+      <td>non-berisik</td>
+      <td>-38.318485</td>
+      <td>-32.294189</td>
+      <td>16.993370</td>
+      <td>14.016221</td>
+      <td>-170.033859</td>
+      <td>3.210146</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>24-003 sunyi 3.mp3</td>
+      <td>non-berisik</td>
+      <td>-43.395136</td>
+      <td>-31.001675</td>
+      <td>35.777666</td>
+      <td>34.635598</td>
+      <td>-232.444183</td>
+      <td>2.958853</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>24-006 berisik 1.mp3</td>
+      <td>berisik</td>
+      <td>-32.669636</td>
+      <td>-27.474483</td>
+      <td>10.891941</td>
+      <td>9.426338</td>
+      <td>-115.059601</td>
+      <td>3.161112</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>24-006 berisik 2.mp3</td>
+      <td>berisik</td>
+      <td>-25.324230</td>
+      <td>-18.960623</td>
+      <td>15.510804</td>
+      <td>12.266670</td>
+      <td>-77.856781</td>
+      <td>3.249351</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>24-006 berisik 3.mp3</td>
+      <td>berisik</td>
+      <td>-31.661898</td>
+      <td>-25.183899</td>
+      <td>10.595574</td>
+      <td>9.244674</td>
+      <td>-109.988243</td>
+      <td>2.773553</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="visualisasi-sinyal-audio-nyata-waveform-mel-spectrogram-dan-energi-rms-db">
+<h2>3. Visualisasi Sinyal Audio Nyata (Waveform, Mel-Spectrogram, dan Energi RMS-dB)<a class="headerlink" href="#visualisasi-sinyal-audio-nyata-waveform-mel-spectrogram-dan-energi-rms-db" title="Link to this heading">#</a></h2>
+<p>Untuk memahami bagaimana sinyal suara diubah menjadi fitur numerik, sel berikut memuat salah satu rekaman audio nyata kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> (<code class="docutils literal notranslate"><span class="pre">sample_berisik.mp3</span></code>), lalu menampilkan:</p>
+<ol class="arabic simple">
+<li><p><strong>Waveform (Domain Waktu):</strong> Perubahan amplitudo sinyal terhadap waktu.</p></li>
+<li><p><strong>Mel-Spectrogram (Domain Waktu-Frekuensi):</strong> Sebaran energi pada 40 pita frekuensi skala Mel (dalam dB) yang mendekati persepsi pendengaran manusia.</p></li>
+<li><p><strong>Kurva Energi RMS-dB &amp; Ambang <em>Quiet-Frame</em> (20%):</strong> Menunjukkan bagaimana 20% <em>frame</em> terpelan (<span class="math notranslate nohighlight">\(P_{20}\)</span>) digunakan untuk mengestimasi lantai derau (<em>noise floor</em>) ruangan, sementara persentil <span class="math notranslate nohighlight">\(P_{95}\)</span> menangkap puncak aktivitas vokal/keramaian.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_sample</span><span class="p">,</span> <span class="n">sr_sample</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">SAMPLE_MP3</span><span class="p">),</span> <span class="n">sr</span><span class="o">=</span><span class="n">SR</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">15.0</span><span class="p">)</span>
+<span class="n">S_sample</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">librosa</span><span class="o">.</span><span class="n">stft</span><span class="p">(</span><span class="n">y_sample</span><span class="p">,</span> <span class="n">n_fft</span><span class="o">=</span><span class="n">N_FFT</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="n">HOP_LENGTH</span><span class="p">))</span>
+<span class="n">rms_sample</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">rms</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S_sample</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">rms_db_sample</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">amplitude_to_db</span><span class="p">(</span><span class="n">rms_sample</span> <span class="o">+</span> <span class="mf">1e-10</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">mel_db_sample</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">power_to_db</span><span class="p">(</span>
+    <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">melspectrogram</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S_sample</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr_sample</span><span class="p">,</span> <span class="n">n_mels</span><span class="o">=</span><span class="mi">40</span><span class="p">),</span>
+    <span class="n">ref</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">times</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">frames_to_time</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">)),</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr_sample</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="n">HOP_LENGTH</span><span class="p">)</span>
+<span class="n">q20_thresh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">p95_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 1. Waveform</span>
+<span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">waveshow</span><span class="p">(</span><span class="n">y_sample</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr_sample</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#2563eb&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;1. Waveform Sinyal Audio Sampel Kelas Berisik (15 Detik Pertama)&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Amplitudo&quot;</span><span class="p">)</span>
+
+<span class="c1"># 2. Mel-Spectrogram</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">specshow</span><span class="p">(</span>
+    <span class="n">mel_db_sample</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr_sample</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="n">HOP_LENGTH</span><span class="p">,</span>
+    <span class="n">x_axis</span><span class="o">=</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">y_axis</span><span class="o">=</span><span class="s2">&quot;mel&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;magma&quot;</span>
+<span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;2. Mel-Spectrogram (40 Mel Bands, STFT N_FFT=2048, Hop=512)&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Frekuensi (Hz)&quot;</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%+2.0f</span><span class="s2"> dB&quot;</span><span class="p">)</span>
+
+<span class="c1"># 3. Energi RMS-dB &amp; Quiet-Frame Threshold</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">rms_db_sample</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#dc2626&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Energi RMS (dBFS)&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">q20_thresh</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#059669&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Batas 20% Quiet-Frame (P20 = </span><span class="si">{</span><span class="n">q20_thresh</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> dB)&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">p95_val</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#7c3aed&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Puncak P95 (</span><span class="si">{</span><span class="n">p95_val</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> dB)&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+    <span class="n">times</span><span class="p">,</span> <span class="n">rms_db_sample</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">rms_db_sample</span><span class="p">,</span>
+    <span class="n">where</span><span class="o">=</span><span class="p">(</span><span class="n">rms_db_sample</span> <span class="o">&lt;=</span> <span class="n">q20_thresh</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#059669&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Area Quiet-Frame (Noise Floor)&quot;</span>
+<span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;3. Dinamika Energi RMS-dB &amp; Identifikasi Quiet-Frame (Noise Floor)&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Energi (dB)&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Waktu (detik)&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;lower right&quot;</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Durasi dimuat   : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_sample</span><span class="p">)</span><span class="o">/</span><span class="n">sr_sample</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> detik (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_sample</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> sampel @ </span><span class="si">{</span><span class="n">sr_sample</span><span class="si">}</span><span class="s2"> Hz)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Rentang RMS-dB  : P5=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB | P50=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">,</span><span class="mi">50</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB | P95=</span><span class="si">{</span><span class="n">p95_val</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dynamic Range   : </span><span class="si">{</span><span class="n">p95_val</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db_sample</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/01aec2df7fb31457af0cf625024c0ece15bcae358fcdef92be5dcf34aa760fd9.png" src="_images/01aec2df7fb31457af0cf625024c0ece15bcae358fcdef92be5dcf34aa760fd9.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Durasi dimuat   : 15.00 detik (330,750 sampel @ 22050 Hz)
+Rentang RMS-dB  : P5=-42.64 dB | P50=-33.98 dB | P95=-25.43 dB
+Dynamic Range   : 17.22 dB
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="rumus-matematis-implementasi-ekstraksi-107-fitur-akustik">
+<h2>4. Rumus Matematis &amp; Implementasi Ekstraksi 107 Fitur Akustik<a class="headerlink" href="#rumus-matematis-implementasi-ekstraksi-107-fitur-akustik" title="Link to this heading">#</a></h2>
+<p>Setiap sinyal audio (baik file utuh saat pelatihan maupun jendela geser 5 detik di backend <em>real-time</em>) ditransformasikan menjadi <strong>tepat 107 fitur numerik</strong> yang terbagi ke dalam 6 kelompok:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>No</p></th>
+<th class="head text-left"><p>Kelompok Fitur</p></th>
+<th class="head text-center"><p>Jumlah</p></th>
+<th class="head text-left"><p>Rincian Fitur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-left"><p><strong>Energi RMS-dB</strong></p></td>
+<td class="text-center"><p>10</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">rmsdb_p5</span></code>, <code class="docutils literal notranslate"><span class="pre">p10</span></code>, <code class="docutils literal notranslate"><span class="pre">p25</span></code>, <code class="docutils literal notranslate"><span class="pre">p50</span></code>, <code class="docutils literal notranslate"><span class="pre">p75</span></code>, <code class="docutils literal notranslate"><span class="pre">p90</span></code>, <code class="docutils literal notranslate"><span class="pre">p95</span></code>, <code class="docutils literal notranslate"><span class="pre">dyn_range</span></code>, <code class="docutils literal notranslate"><span class="pre">snr_est</span></code>, <code class="docutils literal notranslate"><span class="pre">rmsdb_std</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-left"><p><strong>Spektral per Frame</strong></p></td>
+<td class="text-center"><p>15</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flat</span></code>, <code class="docutils literal notranslate"><span class="pre">cent</span></code>, <code class="docutils literal notranslate"><span class="pre">zcr</span></code>, <code class="docutils literal notranslate"><span class="pre">bw</span></code>, <code class="docutils literal notranslate"><span class="pre">roll</span></code> (masing-masing: <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">quiet</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-left"><p><strong>20 Koefisien MFCC</strong></p></td>
+<td class="text-center"><p>60</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mfcc1</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">mfcc20</span></code> (masing-masing: <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">quiet</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-left"><p><strong>Noise-Floor Mel Band</strong></p></td>
+<td class="text-center"><p>8</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">noise_band1</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">noise_band8</span></code> (rata-rata 40 pita Mel dibagi 8 grup pada 20% <em>quiet-frame</em>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-left"><p><strong>Spectral Contrast</strong></p></td>
+<td class="text-center"><p>7</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">contrast1</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">contrast7</span></code> (selisih puncak dan lembah spektrum pada 7 sub-pita)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-left"><p><strong>Rasio Dinamis Invarian-Volume</strong></p></td>
+<td class="text-center"><p>7</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dyn_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">snr_dyn_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">hf_energy_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">cent_bw_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">roll_cent_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">flat_cent_prod</span></code>, <code class="docutils literal notranslate"><span class="pre">snr_ratio_p95_p5</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p></p></td>
+<td class="text-left"><p><strong>Total Fitur</strong></p></td>
+<td class="text-center"><p><strong>107</strong></p></td>
+<td class="text-left"><p><strong>Urutan kolom harus identik antara <em>training</em> dan <em>inference</em> (<code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code>)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="rumus-kunci-ekstraksi-fitur">
+<h3>Rumus Kunci Ekstraksi Fitur<a class="headerlink" href="#rumus-kunci-ekstraksi-fitur" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Energi RMS, Skala Desibel, Rentang Dinamika (<span class="math notranslate nohighlight">\(D\)</span>), dan Estimasi SNR:</strong>
+$<span class="math notranslate nohighlight">\(
+\operatorname{RMS} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} x_i^2}, \qquad
+L_{\mathrm{dB}} = 20 \log_{10}\left(\frac{\operatorname{RMS} + \varepsilon}{A_{\mathrm{ref}}}\right)
+\)</span><span class="math notranslate nohighlight">\(
+\)</span><span class="math notranslate nohighlight">\(
+D = P_{95} - P_{5}, \qquad \operatorname{SNR}_{\mathrm{est}} = P_{95} - P_{10}
+\)</span>$</p></li>
+<li><p><strong>Deskriptor Spektral (ZCR, Centroid <span class="math notranslate nohighlight">\(C\)</span>, Bandwidth <span class="math notranslate nohighlight">\(B\)</span>, Flatness <span class="math notranslate nohighlight">\(F\)</span>, dan Contrast):</strong>
+$<span class="math notranslate nohighlight">\(
+\operatorname{ZCR} = \frac{1}{2(N-1)}\sum_{n=1}^{N-1}\left|\operatorname{sgn}(x_n) - \operatorname{sgn}(x_{n-1})\right|
+\)</span><span class="math notranslate nohighlight">\(
+\)</span><span class="math notranslate nohighlight">\(
+C = \frac{\sum_k f_k p_k}{\sum_k p_k}, \qquad
+B = \sqrt{\frac{\sum_k p_k (f_k - C)^2}{\sum_k p_k}}, \qquad
+F = \frac{\left(\prod_{k=1}^{K} p_k\right)^{1/K}}{\frac{1}{K}\sum_{k=1}^{K} p_k}
+\)</span>$</p></li>
+<li><p><strong>20 Koefisien MFCC (40 Filter Mel <span class="math notranslate nohighlight">\(H_{j,k}\)</span> + Log + DCT-II):</strong>
+$<span class="math notranslate nohighlight">\(
+M_j = \sum_{k=1}^{K} E_k H_{j,k}, \qquad
+C_n = \sum_{j=1}^{J} \ln(M_j) \cos\left[\frac{\pi n}{J}\left(j - \frac{1}{2}\right)\right]
+\)</span>$</p></li>
+<li><p><strong>7 Fitur Rasio Dinamis Invarian-Volume (Tambahan Model 3.0, <span class="math notranslate nohighlight">\(\varepsilon = 10^{-5}\)</span>):</strong>
+$<span class="math notranslate nohighlight">\(
+\text{dyn\_ratio} = \frac{D}{\sigma_{\mathrm{RMS\text{-}dB}} + \varepsilon}, \qquad
+\text{snr\_dyn\_ratio} = \frac{\operatorname{SNR}_{\mathrm{est}}}{D + \varepsilon}, \qquad
+\text{hf\_energy\_ratio} = \sum_{k=5}^{7}\text{contrast}_k - \sum_{k=1}^{2}\text{contrast}_k
+\)</span><span class="math notranslate nohighlight">\(
+\)</span><span class="math notranslate nohighlight">\(
+\text{cent\_bw\_ratio} = \frac{\mu_C}{\mu_B + \varepsilon}, \qquad
+\text{roll\_cent\_ratio} = \frac{\mu_R}{\mu_C + \varepsilon}, \qquad
+\text{flat\_cent\_prod} = \mu_F \cdot \mu_C, \qquad
+\text{snr\_ratio\_p95\_p5} = \frac{P_{95}}{P_5 - \varepsilon}
+\)</span>$</p></li>
+</ol>
+<p>Sel berikut mendefinisikan fungsi <code class="docutils literal notranslate"><span class="pre">extract_features()</span></code> yang 100% identik dengan <code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code> dan mengujinya langsung pada sampel audio MP3.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">extract_features</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">sr</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">22050</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ekstraksi 107 fitur akustik Model 3.0 (identik dengan backend/features.py).&quot;&quot;&quot;</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">librosa</span><span class="o">.</span><span class="n">stft</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">n_fft</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="mi">512</span><span class="p">))</span>
+
+    <span class="c1"># --- 1. Energi RMS dalam dB (10 fitur) ---</span>
+    <span class="n">rms</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">rms</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">rms_db</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">amplitude_to_db</span><span class="p">(</span><span class="n">rms</span> <span class="o">+</span> <span class="mf">1e-10</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">pct</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">],</span> <span class="n">pct</span><span class="p">):</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;rmsdb_p</span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;dyn_range&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">pct</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pct</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;snr_est&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">pct</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pct</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;rmsdb_std&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rms_db</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+
+    <span class="c1"># --- 2. Frame tersunyi (20%) &amp; spektral dasar (15 fitur) ---</span>
+    <span class="n">quiet</span> <span class="o">=</span> <span class="n">rms_db</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rms_db</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">flat</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_flatness</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cent</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_centroid</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">zcr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">zero_crossing_rate</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">hop_length</span><span class="o">=</span><span class="mi">512</span><span class="p">)[</span><span class="mi">0</span><span class="p">][:</span> <span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+
+    <span class="n">spectral_features</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;flat&quot;</span><span class="p">:</span> <span class="n">flat</span><span class="p">,</span>
+        <span class="s2">&quot;cent&quot;</span><span class="p">:</span> <span class="n">cent</span><span class="p">,</span>
+        <span class="s2">&quot;zcr&quot;</span><span class="p">:</span> <span class="n">zcr</span><span class="p">,</span>
+        <span class="s2">&quot;bw&quot;</span><span class="p">:</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_bandwidth</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">&quot;roll&quot;</span><span class="p">:</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_rolloff</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spectral_features</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">v</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">quiet</span><span class="p">)]</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nama</span><span class="si">}</span><span class="s2">_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nama</span><span class="si">}</span><span class="s2">_std&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+        <span class="n">quiet_part</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">quiet</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)]]</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nama</span><span class="si">}</span><span class="s2">_quiet&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">quiet_part</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">quiet_part</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># --- 3. 20 Koefisien MFCC (60 fitur) ---</span>
+    <span class="n">mel</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">power_to_db</span><span class="p">(</span><span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">melspectrogram</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">,</span> <span class="n">n_mels</span><span class="o">=</span><span class="mi">40</span><span class="p">))</span>
+    <span class="n">mfcc</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">mfcc</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">mel</span><span class="p">,</span> <span class="n">n_mfcc</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;mfcc</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;mfcc</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">_std&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+        <span class="n">mfcc_quiet</span> <span class="o">=</span> <span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">quiet</span><span class="p">]</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;mfcc</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">_quiet&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mfcc_quiet</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mfcc_quiet</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># --- 4. Noise floor per band Mel (8 fitur) ---</span>
+    <span class="n">mq</span> <span class="o">=</span> <span class="n">mel</span><span class="p">[:,</span> <span class="n">quiet</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">quiet</span><span class="p">)</span> <span class="k">else</span> <span class="n">mel</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">band</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">mq</span><span class="p">,</span> <span class="mi">8</span><span class="p">)):</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;noise_band</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">band</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># --- 5. Spectral contrast (7 fitur) ---</span>
+    <span class="n">con</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_contrast</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">f</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;contrast</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">con</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># --- 6. Fitur Rasio Dinamis Invarian-Volume Model 3.0 (7 fitur) ---</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;dyn_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;dyn_range&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;rmsdb_std&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-5</span><span class="p">))</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;snr_dyn_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;snr_est&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;dyn_range&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-5</span><span class="p">))</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;hf_energy_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+        <span class="n">f</span><span class="p">[</span><span class="s2">&quot;contrast5&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;contrast6&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;contrast7&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;contrast1&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;contrast2&quot;</span><span class="p">])</span>
+    <span class="p">)</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;cent_bw_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;cent_mean&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;bw_mean&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-5</span><span class="p">))</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;roll_cent_ratio&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;roll_mean&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;cent_mean&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-5</span><span class="p">))</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;flat_cent_prod&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;flat_mean&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;cent_mean&quot;</span><span class="p">])</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;snr_ratio_p95_p5&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;rmsdb_p95&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;rmsdb_p5&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1e-5</span><span class="p">))</span>
+
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">==</span> <span class="n">MODEL3_FEATURE_COUNT</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Expected 107 fitur, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+
+<span class="c1"># Uji ekstraksi pada file sampel nyata &amp; verifikasi kecocokan skema kolom dengan CSV</span>
+<span class="n">y_full</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">SAMPLE_MP3</span><span class="p">),</span> <span class="n">sr</span><span class="o">=</span><span class="n">SR</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sample_feats</span> <span class="o">=</span> <span class="n">extract_features</span><span class="p">(</span><span class="n">y_full</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SR</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">sample_feats</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">==</span> <span class="n">FEATURES</span><span class="p">,</span> <span class="s2">&quot;Urutan kolom fitur tidak cocok dengan CSV!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Verifikasi ekstraksi berhasil: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sample_feats</span><span class="p">)</span><span class="si">}</span><span class="s2"> fitur cocok 100% urutan kolomnya.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Contoh nilai 7 fitur rasio dinamis Model 3.0 pada sampel:&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">FEATURES</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">sample_feats</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Verifikasi ekstraksi berhasil: 107 fitur cocok 100% urutan kolomnya.
+Contoh nilai 7 fitur rasio dinamis Model 3.0 pada sampel:
+  dyn_ratio            : 3.2674
+  snr_dyn_ratio        : 0.9104
+  hf_energy_ratio      : 66.9553
+  cent_bw_ratio        : 0.8858
+  roll_cent_ratio      : 2.2065
+  flat_cent_prod       : 4.5559
+  snr_ratio_p95_p5     : 0.5995
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="verifikasi-kualitas-tabel-fitur-200-file-107-fitur">
+<h2>5. Verifikasi Kualitas Tabel Fitur (200 File × 107 Fitur)<a class="headerlink" href="#verifikasi-kualitas-tabel-fitur-200-file-107-fitur" title="Link to this heading">#</a></h2>
+<p>Sebelum masuk ke tahap pemodelan, tabel fitur harus dipastikan bebas dari:</p>
+<ul class="simple">
+<li><p><em>Missing values</em> (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>),</p></li>
+<li><p>Nilai tak hingga (<code class="docutils literal notranslate"><span class="pre">+inf</span></code> / <code class="docutils literal notranslate"><span class="pre">-inf</span></code>) yang bisa muncul jika pembagi rasio bernilai nol,</p></li>
+<li><p>Fitur bervariansi nol (<em>constant feature</em>), dan</p></li>
+<li><p>Duplikasi nama kolom.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">FEATURES</span><span class="p">]</span>
+<span class="n">n_missing</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">X_df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">n_inf</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">X_df</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">n_zero_var</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">X_df</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">n_dup_cols</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">FEATURES</span><span class="p">)</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== AUDIT KUALITAS TABEL FITUR (output_fitur_berisik.csv) ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total baris (rekaman) : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total kolom fitur     : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">FEATURES</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total Missing (NaN)   : </span><span class="si">{</span><span class="n">n_missing</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total Infinity (Inf)  : </span><span class="si">{</span><span class="n">n_inf</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fitur variansi nol    : </span><span class="si">{</span><span class="n">n_zero_var</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Duplikasi nama kolom  : </span><span class="si">{</span><span class="n">n_dup_cols</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Ringkasan rata-rata fitur kunci per kelas</span>
+<span class="n">key_cols</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;rmsdb_p50&quot;</span><span class="p">,</span> <span class="s2">&quot;rmsdb_p75&quot;</span><span class="p">,</span> <span class="s2">&quot;rmsdb_p90&quot;</span><span class="p">,</span> <span class="s2">&quot;rmsdb_p95&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;dyn_range&quot;</span><span class="p">,</span> <span class="s2">&quot;snr_est&quot;</span><span class="p">,</span> <span class="s2">&quot;mfcc1_mean&quot;</span><span class="p">,</span> <span class="s2">&quot;noise_band6&quot;</span><span class="p">,</span> <span class="s2">&quot;dyn_ratio&quot;</span><span class="p">,</span> <span class="s2">&quot;hf_energy_ratio&quot;</span>
+<span class="p">]</span>
+<span class="n">summary_by_class</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;label&quot;</span><span class="p">)[</span><span class="n">key_cols</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">summary_by_class</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== AUDIT KUALITAS TABEL FITUR (output_fitur_berisik.csv) ===
+Total baris (rekaman) : 200
+Total kolom fitur     : 107
+Total Missing (NaN)   : 0
+Total Infinity (Inf)  : 0
+Fitur variansi nol    : 0
+Duplikasi nama kolom  : 0
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>label</th>
+      <th>berisik</th>
+      <th>non-berisik</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="2" valign="top">rmsdb_p50</th>
+      <th>mean</th>
+      <td>-26.448</td>
+      <td>-44.453</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>8.303</td>
+      <td>11.672</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">rmsdb_p75</th>
+      <th>mean</th>
+      <td>-22.429</td>
+      <td>-39.366</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>7.295</td>
+      <td>9.810</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">rmsdb_p90</th>
+      <th>mean</th>
+      <td>-19.424</td>
+      <td>-35.554</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>6.895</td>
+      <td>9.413</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">rmsdb_p95</th>
+      <th>mean</th>
+      <td>-17.928</td>
+      <td>-33.441</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>6.714</td>
+      <td>9.291</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">dyn_range</th>
+      <th>mean</th>
+      <td>21.801</td>
+      <td>21.925</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>10.557</td>
+      <td>12.204</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">snr_est</th>
+      <th>mean</th>
+      <td>19.133</td>
+      <td>20.011</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>9.950</td>
+      <td>11.463</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">mfcc1_mean</th>
+      <th>mean</th>
+      <td>-88.975</td>
+      <td>-200.540</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>62.290</td>
+      <td>72.556</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">noise_band6</th>
+      <th>mean</th>
+      <td>-25.142</td>
+      <td>-43.528</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>13.233</td>
+      <td>13.152</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">dyn_ratio</th>
+      <th>mean</th>
+      <td>3.068</td>
+      <td>3.002</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.414</td>
+      <td>0.397</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">hf_energy_ratio</th>
+      <th>mean</th>
+      <td>30.469</td>
+      <td>26.221</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>11.989</td>
+      <td>12.245</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="analisis-daya-pembeda-fitur-anova-f-score-visualisasi">
+<h2>6. Analisis Daya Pembeda Fitur (ANOVA F-Score &amp; Visualisasi)<a class="headerlink" href="#analisis-daya-pembeda-fitur-anova-f-score-visualisasi" title="Link to this heading">#</a></h2>
+<p>Untuk memahami fitur akustik apa yang paling kuat memisahkan kondisi <code class="docutils literal notranslate"><span class="pre">berisik</span></code> dari <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>, dilakukan uji <strong>ANOVA F-score (<code class="docutils literal notranslate"><span class="pre">f_classif</span></code>)</strong> pada seluruh 107 fitur. Uji ini juga merupakan dasar mekanisme seleksi fitur internal (<code class="docutils literal notranslate"><span class="pre">SelectKBest</span></code>) pada Model 3.0.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_all</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">FEATURES</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">y_all</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;berisik&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">f_scores</span><span class="p">,</span> <span class="n">p_values</span> <span class="o">=</span> <span class="n">f_classif</span><span class="p">(</span><span class="n">X_all</span><span class="p">,</span> <span class="n">y_all</span><span class="p">)</span>
+<span class="n">ranking</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;fitur&quot;</span><span class="p">:</span> <span class="n">FEATURES</span><span class="p">,</span> <span class="s2">&quot;f_score&quot;</span><span class="p">:</span> <span class="n">f_scores</span><span class="p">,</span> <span class="s2">&quot;p_value&quot;</span><span class="p">:</span> <span class="n">p_values</span><span class="p">})</span>
+    <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;f_score&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== TOP 15 FITUR DENGAN ANOVA F-SCORE TERTINGGI ===&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">ranking</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">({</span><span class="s2">&quot;f_score&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;p_value&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.2e}</span><span class="s2">&quot;</span><span class="p">}))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
+<span class="n">top15</span> <span class="o">=</span> <span class="n">ranking</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;#dc2626&quot;</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;rmsdb&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;#2563eb&quot;</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;mfcc&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;#059669&quot;</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">top15</span><span class="p">[</span><span class="s2">&quot;fitur&quot;</span><span class="p">]]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">top15</span><span class="p">[</span><span class="s2">&quot;fitur&quot;</span><span class="p">],</span> <span class="n">top15</span><span class="p">[</span><span class="s2">&quot;f_score&quot;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Top 15 Fitur Paling Diskriminatif Berdasarkan ANOVA F-Score (n=200)&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;ANOVA F-Score&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Nama Fitur&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">top15</span><span class="p">[</span><span class="s2">&quot;f_score&quot;</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== TOP 15 FITUR DENGAN ANOVA F-SCORE TERTINGGI ===
+</pre></div>
+</div>
+<div class="output text_html"><style type="text/css">
+</style>
+<table id="T_290e4">
+  <thead>
+    <tr>
+      <th class="blank level0" >&nbsp;</th>
+      <th id="T_290e4_level0_col0" class="col_heading level0 col0" >fitur</th>
+      <th id="T_290e4_level0_col1" class="col_heading level0 col1" >f_score</th>
+      <th id="T_290e4_level0_col2" class="col_heading level0 col2" >p_value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th id="T_290e4_level0_row0" class="row_heading level0 row0" >0</th>
+      <td id="T_290e4_row0_col0" class="data row0 col0" >rmsdb_p75</td>
+      <td id="T_290e4_row0_col1" class="data row0 col1" >191.92</td>
+      <td id="T_290e4_row0_col2" class="data row0 col2" >5.86e-31</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row1" class="row_heading level0 row1" >1</th>
+      <td id="T_290e4_row1_col0" class="data row1 col0" >rmsdb_p90</td>
+      <td id="T_290e4_row1_col1" class="data row1 col1" >191.11</td>
+      <td id="T_290e4_row1_col2" class="data row1 col2" >7.20e-31</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row2" class="row_heading level0 row2" >2</th>
+      <td id="T_290e4_row2_col0" class="data row2 col0" >rmsdb_p95</td>
+      <td id="T_290e4_row2_col1" class="data row2 col1" >183.15</td>
+      <td id="T_290e4_row2_col2" class="data row2 col2" >5.64e-30</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row3" class="row_heading level0 row3" >3</th>
+      <td id="T_290e4_row3_col0" class="data row3 col0" >rmsdb_p50</td>
+      <td id="T_290e4_row3_col1" class="data row3 col1" >158.01</td>
+      <td id="T_290e4_row3_col2" class="data row3 col2" >5.03e-27</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row4" class="row_heading level0 row4" >4</th>
+      <td id="T_290e4_row4_col0" class="data row4 col0" >mfcc1_mean</td>
+      <td id="T_290e4_row4_col1" class="data row4 col1" >136.11</td>
+      <td id="T_290e4_row4_col2" class="data row4 col2" >2.81e-24</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row5" class="row_heading level0 row5" >5</th>
+      <td id="T_290e4_row5_col0" class="data row5 col0" >rmsdb_p25</td>
+      <td id="T_290e4_row5_col1" class="data row5 col1" >101.82</td>
+      <td id="T_290e4_row5_col2" class="data row5 col2" >1.39e-19</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row6" class="row_heading level0 row6" >6</th>
+      <td id="T_290e4_row6_col0" class="data row6 col0" >noise_band6</td>
+      <td id="T_290e4_row6_col1" class="data row6 col1" >97.11</td>
+      <td id="T_290e4_row6_col2" class="data row6 col2" >6.78e-19</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row7" class="row_heading level0 row7" >7</th>
+      <td id="T_290e4_row7_col0" class="data row7 col0" >noise_band7</td>
+      <td id="T_290e4_row7_col1" class="data row7 col1" >88.23</td>
+      <td id="T_290e4_row7_col2" class="data row7 col2" >1.44e-17</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row8" class="row_heading level0 row8" >8</th>
+      <td id="T_290e4_row8_col0" class="data row8 col0" >noise_band5</td>
+      <td id="T_290e4_row8_col1" class="data row8 col1" >85.69</td>
+      <td id="T_290e4_row8_col2" class="data row8 col2" >3.52e-17</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row9" class="row_heading level0 row9" >9</th>
+      <td id="T_290e4_row9_col0" class="data row9 col0" >mfcc1_quiet</td>
+      <td id="T_290e4_row9_col1" class="data row9 col1" >85.62</td>
+      <td id="T_290e4_row9_col2" class="data row9 col2" >3.61e-17</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row10" class="row_heading level0 row10" >10</th>
+      <td id="T_290e4_row10_col0" class="data row10 col0" >noise_band2</td>
+      <td id="T_290e4_row10_col1" class="data row10 col1" >83.46</td>
+      <td id="T_290e4_row10_col2" class="data row10 col2" >7.77e-17</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row11" class="row_heading level0 row11" >11</th>
+      <td id="T_290e4_row11_col0" class="data row11 col0" >noise_band4</td>
+      <td id="T_290e4_row11_col1" class="data row11 col1" >81.97</td>
+      <td id="T_290e4_row11_col2" class="data row11 col2" >1.32e-16</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row12" class="row_heading level0 row12" >12</th>
+      <td id="T_290e4_row12_col0" class="data row12 col0" >noise_band3</td>
+      <td id="T_290e4_row12_col1" class="data row12 col1" >77.14</td>
+      <td id="T_290e4_row12_col2" class="data row12 col2" >7.56e-16</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row13" class="row_heading level0 row13" >13</th>
+      <td id="T_290e4_row13_col0" class="data row13 col0" >rmsdb_p10</td>
+      <td id="T_290e4_row13_col1" class="data row13 col1" >73.41</td>
+      <td id="T_290e4_row13_col2" class="data row13 col2" >2.97e-15</td>
+    </tr>
+    <tr>
+      <th id="T_290e4_level0_row14" class="row_heading level0 row14" >14</th>
+      <td id="T_290e4_row14_col0" class="data row14 col0" >rmsdb_p5</td>
+      <td id="T_290e4_row14_col1" class="data row14 col1" >63.56</td>
+      <td id="T_290e4_row14_col2" class="data row14 col2" >1.21e-13</td>
+    </tr>
+  </tbody>
+</table>
+</div><img alt="_images/7f055f63c6ce619adfcc6104147e1f4a4bc33fc259a3d31bf7d7ee4fac9d939c.png" src="_images/7f055f63c6ce619adfcc6104147e1f4a4bc33fc259a3d31bf7d7ee4fac9d939c.png" />
+</div>
+</div>
+<section id="distribusi-top-4-fitur-profil-8-noise-floor-mel-band-antar-kelas">
+<h3>6.1 Distribusi Top-4 Fitur &amp; Profil 8 Noise-Floor Mel Band Antar Kelas<a class="headerlink" href="#distribusi-top-4-fitur-profil-8-noise-floor-mel-band-antar-kelas" title="Link to this heading">#</a></h3>
+<p>Visualisasi berikut memperlihatkan secara langsung seberapa jelas pemisahan antara rekaman <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> dan <code class="docutils literal notranslate"><span class="pre">berisik</span></code> pada empat fitur teratas (<code class="docutils literal notranslate"><span class="pre">rmsdb_p75</span></code>, <code class="docutils literal notranslate"><span class="pre">rmsdb_p90</span></code>, <code class="docutils literal notranslate"><span class="pre">rmsdb_p95</span></code>, <code class="docutils literal notranslate"><span class="pre">rmsdb_p50</span></code>), serta perbandingan profil lantai derau (<em>noise floor</em>) pada 8 pita frekuensi Mel (<code class="docutils literal notranslate"><span class="pre">noise_band1</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">noise_band8</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top4</span> <span class="o">=</span> <span class="n">ranking</span><span class="p">[</span><span class="s2">&quot;fitur&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;non-berisik&quot;</span><span class="p">:</span> <span class="s2">&quot;#0ea5e9&quot;</span><span class="p">,</span> <span class="s2">&quot;berisik&quot;</span><span class="p">:</span> <span class="s2">&quot;#ef4444&quot;</span><span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">top4</span><span class="p">):</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">stripplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#1e293b&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Nilai (dB)&quot;</span> <span class="k">if</span> <span class="n">col</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;rmsdb&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;Nilai&quot;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;Distribusi 4 Fitur Teratas Antarkelas (Non-Berisik vs Berisik)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.02</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Profil 8 Noise-Floor Mel Band</span>
+<span class="n">nb_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;noise_band</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)]</span>
+<span class="n">nb_mean</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;label&quot;</span><span class="p">)[</span><span class="n">nb_cols</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">nb_std</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;label&quot;</span><span class="p">)[</span><span class="n">nb_cols</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">))</span>
+<span class="n">x_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">clr</span> <span class="ow">in</span> <span class="n">palette</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">nb_mean</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">lbl</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">nb_std</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">lbl</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_idx</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">clr</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lbl</span><span class="si">}</span><span class="s2"> (mean ± 1 std)&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">x_idx</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="n">s</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="n">s</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">clr</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">x_idx</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;Band </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Profil Lantai Derau (Noise-Floor) pada 8 Pita Frekuensi Mel (20% Quiet-Frame)&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Grup Pita Frekuensi Mel (Rendah → Tinggi)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Rata-rata Energi (dB)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a99a05886d2975e37ea911c3b763e938e0dd20e402622fe0304c8230b1f352db.png" src="_images/a99a05886d2975e37ea911c3b763e938e0dd20e402622fe0304c8230b1f352db.png" />
+<img alt="_images/af91a40adf2d1d49f86b2d4d0c5a9013aca1e990224d5b9a2a86404b7c900a1f.png" src="_images/af91a40adf2d1d49f86b2d4d0c5a9013aca1e990224d5b9a2a86404b7c900a1f.png" />
+</div>
+</div>
+</section>
+<section id="heatmap-korelasi-spearman-antar-fitur-teratas">
+<h3>6.2 Heatmap Korelasi Spearman Antar Fitur Teratas<a class="headerlink" href="#heatmap-korelasi-spearman-antar-fitur-teratas" title="Link to this heading">#</a></h3>
+<p>Pemeriksaan korelasi Spearman pada 10 fitur teratas membantu melihat redundansi antarfitur (misalnya antar persentil RMS-dB yang sangat berkorelasi kuat). Temuan ini menjelaskan mengapa mekanisme <strong>seleksi fitur internal (<code class="docutils literal notranslate"><span class="pre">SelectKBest</span></code>)</strong> dan <strong>kombinasi estimator non-linear + berbasis pohon</strong> penting pada tahap pemodelan.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top10</span> <span class="o">=</span> <span class="n">ranking</span><span class="p">[</span><span class="s2">&quot;fitur&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">corr_spearman</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">top10</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;spearman&quot;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">corr_spearman</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;.2f&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">,</span>
+    <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">square</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Heatmap Korelasi Spearman – Top 10 Fitur Akustik&quot;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/c296e0df6db7e15accea0b1149c6d4d9c252d16c86f9cf8faac983b2c91bbc17.png" src="_images/c296e0df6db7e15accea0b1149c6d4d9c252d16c86f9cf8faac983b2c91bbc17.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="ringkasan-data-understanding-ekstraksi-fitur">
+<h2>7. Ringkasan Data Understanding &amp; Ekstraksi Fitur<a class="headerlink" href="#ringkasan-data-understanding-ekstraksi-fitur" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Dataset bersih &amp; seimbang:</strong> 200 file audio laboratorium (100 <code class="docutils literal notranslate"><span class="pre">berisik</span></code>, 100 <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>) beserta 1.197 segmen uji berdurasi 5 detik dari 199 file siap digunakan tanpa <em>missing value</em> maupun nilai <code class="docutils literal notranslate"><span class="pre">Inf</span></code>.</p></li>
+<li><p><strong>Representasi 107 fitur yang konsisten:</strong> Fungsi <code class="docutils literal notranslate"><span class="pre">extract_features()</span></code> menghasilkan tepat 107 fitur dalam 6 kelompok (10 energi RMS-dB, 15 spektral, 60 MFCC, 8 <em>noise-floor</em> Mel, 7 <em>spectral contrast</em>, dan 7 rasio dinamis invarian-volume) yang identik antara pelatihan notebook dan <em>backend</em> produksi (<code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code>).</p></li>
+<li><p><strong>Pemisahan kelas yang kuat:</strong> Uji ANOVA F-score menunjukkan bahwa persentil energi tinggi (<code class="docutils literal notranslate"><span class="pre">rmsdb_p75</span></code> = 191,9; <code class="docutils literal notranslate"><span class="pre">rmsdb_p90</span></code> = 191,1; <code class="docutils literal notranslate"><span class="pre">rmsdb_p95</span></code> = 183,1; <code class="docutils literal notranslate"><span class="pre">rmsdb_p50</span></code> = 158,0), koefisien <code class="docutils literal notranslate"><span class="pre">mfcc1_mean</span></code> (136,1), dan <em>noise-floor</em> pita menengah-tinggi (<code class="docutils literal notranslate"><span class="pre">noise_band5</span></code>–<code class="docutils literal notranslate"><span class="pre">noise_band7</span></code>) merupakan indikator paling kuat untuk membedakan suasana laboratorium ramai dan tenang.</p></li>
+<li><p><strong>Redundansi terdeteksi:</strong> Fitur-fitur persentil energi memiliki korelasi Spearman tinggi (&gt; 0,90), sehingga seleksi fitur (<code class="docutils literal notranslate"><span class="pre">SelectKBest</span></code>) per estimator pada tahap pemodelan akan membantu mengurangi redundansi sekaligus menjaga generalisasi.</p></li>
+</ol>
+<p>Tahap pelatihan, evolusi Model 1.0–5.0, serta evaluasi menyeluruh dibahas pada notebook berikutnya: <strong><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html"><span class="std std-doc">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh</span></a></strong>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="audio-1-business-understanding-silentguard.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Business Understanding – SilentGuard Lab</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="audio-3-modeling-evaluasi-evolusi-model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-notebook">Tujuan Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-pustaka-dan-konfigurasi">1. Import Pustaka dan Konfigurasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profil-dataset-audio-kebijakan-data-cleaning">2. Profil Dataset Audio &amp; Kebijakan Data Cleaning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-kebijakan-data-cleaning-model-1-0-vs-model-2-0-3-0">Evaluasi Kebijakan <em>Data Cleaning</em> (Model 1.0 vs Model 2.0 &amp; 3.0)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-audio-nyata-waveform-mel-spectrogram-dan-energi-rms-db">3. Visualisasi Sinyal Audio Nyata (Waveform, Mel-Spectrogram, dan Energi RMS-dB)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-matematis-implementasi-ekstraksi-107-fitur-akustik">4. Rumus Matematis &amp; Implementasi Ekstraksi 107 Fitur Akustik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-kunci-ekstraksi-fitur">Rumus Kunci Ekstraksi Fitur</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifikasi-kualitas-tabel-fitur-200-file-107-fitur">5. Verifikasi Kualitas Tabel Fitur (200 File × 107 Fitur)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-daya-pembeda-fitur-anova-f-score-visualisasi">6. Analisis Daya Pembeda Fitur (ANOVA F-Score &amp; Visualisasi)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribusi-top-4-fitur-profil-8-noise-floor-mel-band-antar-kelas">6.1 Distribusi Top-4 Fitur &amp; Profil 8 Noise-Floor Mel Band Antar Kelas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-korelasi-spearman-antar-fitur-teratas">6.2 Heatmap Korelasi Spearman Antar Fitur Teratas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-data-understanding-ekstraksi-fitur">7. Ringkasan Data Understanding &amp; Ekstraksi Fitur</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Rifqi Fairurrafi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

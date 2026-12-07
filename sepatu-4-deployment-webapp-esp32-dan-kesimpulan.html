@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir &#8212; Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sepatu-4-deployment-webapp-esp32-dan-kesimpulan';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyek Sains Data - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyek Sains Data - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Proyek Sains Data
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pengantar-analisis-polutan-bangkalan.html">Pengantar Analisis Polutan Kabupaten Bangkalan</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data.html">Ekstraksi Data Kualitas Udara - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data-kecamatan.html">Ekstraksi Data Polutan - Kecamatan Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-preprocessing-ekstraksi-fitur_TSFEL.html">Preprocessing dan Ekstraksi 68 Fitur TSFEL - Tiga Polutan Kecamatan Bangkalan</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="2-business-understanding-bangkalan.html">Business Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-data-understanding-bangkalan.html">Data Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-modeling-kmeans-clustering.html">Modeling - K-Means Clustering pada Gabungan 3 Polutan (204 Fitur TSFEL) &amp; Analisis Multi-Dimensi (203, 74, 37)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uts-pengantar-lulc-kebijakan.html">UTS SIG: Data Understanding &amp; Kebijakan LULC Jawa Timur</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Klasifikasi_Tutupan_Lahan_Multikelas_Jatim.html">Klasifikasi Tutupan Lahan Multikelas Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_lulc_jatim.html">Klasifikasi Penggunaan dan Penutup Lahan Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_tutupan_lahan_6_kelas.html">Klasifikasi Tutupan Lahan 6 Kelas Menggunakan Sentinel-2 dan Random Forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-band-sentinel2a-ekstraksi-fitur.html">UTS SIG: Karakteristik Band Sentinel-2A &amp; Ekstraksi Fitur Spektral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-koleksi-data-dan-pemodelan-ml.html">UTS SIG: Koleksi Data, Eksperimen Machine Learning &amp; Evaluasi Akurasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-visualisasi-spasial-dan-kebijakan.html">UTS SIG: Visualisasi Spasial Google Satelit WMS, Deployment Streamlit &amp; Kebijakan Tata Ruang</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="audio-0-pengantar-silentguard-lab.html">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio-1-business-understanding-silentguard.html">Business Understanding – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-2-data-understanding-ekstraksi-fitur.html">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-4-implementasi-deployment-kesimpulan.html">Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="sepatu-0-pengantar-dan-business-understanding.html">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-2-ekstraksi-fitur-dan-modeling-baseline.html">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fsepatu-4-deployment-webapp-esp32-dan-kesimpulan.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/sepatu-4-deployment-webapp-esp32-dan-kesimpulan.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) & Kesimpulan Akhir</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-shoesense-fastapi">1. Arsitektur Aplikasi Web — ShoeSense (FastAPI)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitur-utama-antarmuka-web">1.1 Fitur Utama Antarmuka Web</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-endpoint-rest-api">1.2 Daftar Endpoint REST API</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose">2. Kontainerisasi dengan Docker &amp; Docker Compose</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tiga-jalur-koneksi-anti-gagal">Tiga Jalur Koneksi Anti-Gagal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">4. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">6. Kesimpulan Akhir</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="deployment-sistem-web-ui-docker-esp32-s3-cam-kesimpulan-akhir">
+<h1>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir<a class="headerlink" href="#deployment-sistem-web-ui-docker-esp32-s3-cam-kesimpulan-akhir" title="Link to this heading">#</a></h1>
+<p>Setelah model mencapai ketahanan 100% baik pada foto ponsel tajam maupun foto simulasi kamera mikrokontroler (<strong>Model 2.1</strong>), tahap akhir proyek adalah membawa model keluar dari notebook menjadi sistem produksi lokal yang mudah dijalankan (<strong>ShoeSense Web UI + Docker</strong>) dan terhubung langsung dengan kamera perangkat keras <strong>ESP32-S3 CAM</strong>.</p>
+<hr class="docutils" />
+<section id="arsitektur-aplikasi-web-shoesense-fastapi">
+<h2>1. Arsitektur Aplikasi Web — ShoeSense (FastAPI)<a class="headerlink" href="#arsitektur-aplikasi-web-shoesense-fastapi" title="Link to this heading">#</a></h2>
+<p>Aplikasi web dibangun di folder <code class="docutils literal notranslate"><span class="pre">webapp/</span></code> menggunakan backend <strong>FastAPI</strong> (<code class="docutils literal notranslate"><span class="pre">webapp/app.py</span></code>) dan antarmuka responsif berbasis HTML/CSS/JavaScript (<code class="docutils literal notranslate"><span class="pre">webapp/static/</span></code>).</p>
+<section id="fitur-utama-antarmuka-web">
+<h3>1.1 Fitur Utama Antarmuka Web<a class="headerlink" href="#fitur-utama-antarmuka-web" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Multi-Model Registry (3 Model Dapat Dipilih)</strong>: Pengguna dapat berpindah secara langsung antar tiga model terlatih dengan default otomatis ke model paling tangguh:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pure_yolo_v2</span></code> <em>(default)</em> — <strong>Pure YOLO v2 (ESP32-Ready)</strong> (<code class="docutils literal notranslate"><span class="pre">pure_yolo_v2_best.pt</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model21_ml</span></code> — <strong>Model 2.1 ML (SVM RBF)</strong> (<code class="docutils literal notranslate"><span class="pre">yolov8n-cls.pt</span></code> + <code class="docutils literal notranslate"><span class="pre">best_model21_ml.pkl</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model20_ml</span></code> — <strong>Model 2.0 Lama (Logistic Regression)</strong> (<code class="docutils literal notranslate"><span class="pre">yolov8n-cls.pt</span></code> + <code class="docutils literal notranslate"><span class="pre">best_model2_ml.pkl</span></code>)</p></li>
+</ol>
+</li>
+<li><p><strong>Tiga Sumber Input Citra</strong>:</p>
+<ol class="arabic simple">
+<li><p>Unggah berkas (<em>drag &amp; drop</em>, batas 10 MB, sisi terpanjang otomatis dibatasi 1.600 px).</p></li>
+<li><p>Kamera langsung dari browser (<em>webcam</em> laptop atau kamera ponsel, termasuk tombol ganti kamera).</p></li>
+<li><p>Integrasi langsung kamera <strong>ESP32-S3 CAM</strong> melalui tab <strong>ESP32-CAM</strong> (mode jepret manual maupun pantau otomatis berkala).</p></li>
+</ol>
+</li>
+<li><p><strong>Deteksi Ketajaman/Blur Otomatis</strong>: Backend menghitung skor ketajaman (<em>blur sharpness threshold</em> <code class="docutils literal notranslate"><span class="pre">45.0</span></code>) untuk memberi informasi kualitas fokus gambar kepada pengguna.</p></li>
+<li><p><strong>Contoh Gambar Validasi</strong>: Menyediakan sampel acak dari folder <code class="docutils literal notranslate"><span class="pre">model2.0/dataset_yolo_cls/val</span></code> agar pengguna dapat menguji sistem seketika tanpa menyiapkan foto sendiri.</p></li>
+</ul>
+</section>
+<section id="daftar-endpoint-rest-api">
+<h3>1.2 Daftar Endpoint REST API<a class="headerlink" href="#daftar-endpoint-rest-api" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Method</p></th>
+<th class="head text-left"><p>Endpoint</p></th>
+<th class="head text-left"><p>Fungsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-left"><p>Menampilkan halaman utama Web UI ShoeSense</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/health</span></code></p></td>
+<td class="text-left"><p>Pemeriksaan kesehatan layanan &amp; ketersediaan berkas artefak model</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/info</span></code></p></td>
+<td class="text-left"><p>Metadata model aktif, daftar model tersedia, dan skor benchmark</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/samples</span></code></p></td>
+<td class="text-left"><p>Mengembalikan daftar 6 gambar contoh acak dari data validasi</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/predict</span></code></p></td>
+<td class="text-left"><p>Menerima gambar (<code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code>), menjalankan inferensi, mengembalikan label, probabilitas, dan latensi (ms)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/discover</span></code></p></td>
+<td class="text-left"><p>Memindai perangkat ESP32-S3 CAM via UDP broadcast (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>), AP <code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code>, dan mDNS <code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/camera/status</span></code></p></td>
+<td class="text-left"><p>Mengambil telemetri ESP32 (ID perangkat, IP STA/AP, RSSI Wi-Fi, status kamera)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/camera/snapshot</span></code></p></td>
+<td class="text-left"><p>Mengambil pratinjau JPEG langsung dari kamera ESP32</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/camera/analyze</span></code></p></td>
+<td class="text-left"><p>Menarik foto dari ESP32 → menjalankan klasifikasi → mengirim perintah LED peringatan ke ESP32</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/latest</span></code></p></td>
+<td class="text-left"><p>Riwayat prediksi dan foto terakhir dari ESP32</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="kontainerisasi-dengan-docker-docker-compose">
+<h2>2. Kontainerisasi dengan Docker &amp; Docker Compose<a class="headerlink" href="#kontainerisasi-dengan-docker-docker-compose" title="Link to this heading">#</a></h2>
+<p>Agar sistem berjalan konsisten di berbagai sistem operasi tanpa masalah konflik versi Python/PyTorch, aplikasi dikemas dalam <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> berbasis <strong><code class="docutils literal notranslate"><span class="pre">python:3.11-slim-bookworm</span></code></strong> dan <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>:</p>
+<ul class="simple">
+<li><p>Menggunakan <strong>PyTorch CPU-only</strong> untuk menjaga ukuran <em>image</em> tetap ringkas.</p></li>
+<li><p>Menyertakan seluruh artefak model terlatih (<code class="docutils literal notranslate"><span class="pre">yolov8n-cls.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model2_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model21_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">pure_yolo_v2_best.pt</span></code>) dan sampel validasi di dalam container.</p></li>
+<li><p>Berjalan pada port <strong>8087</strong> dilengkapi <code class="docutils literal notranslate"><span class="pre">HEALTHCHECK</span></code> otomatis ke <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8087/api/health</span></code> setiap 30 detik.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Membangun dan menjalankan layanan ShoeSense di port 8087</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">
+<h2>3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)<a class="headerlink" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal" title="Link to this heading">#</a></h2>
+<p>Integrasi perangkat keras di folder <code class="docutils literal notranslate"><span class="pre">esp32/</span></code> dirancang menggunakan arsitektur <strong>Pull Mode + Auto-Discovery</strong> agar firmware <strong>cukup di-flash satu kali</strong> ke papan <strong>ESP32-S3 CAM (OV2640)</strong> dan dapat langsung dipakai oleh banyak kelompok di laptop masing-masing tanpa memodifikasi kode Arduino maupun mengubah pengaturan Windows Firewall.</p>
+<section id="tiga-jalur-koneksi-anti-gagal">
+<h3>Tiga Jalur Koneksi Anti-Gagal<a class="headerlink" href="#tiga-jalur-koneksi-anti-gagal" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Hotspot Bawaan ESP32 (<em>Access Point</em>)</strong>: ESP32 memancarkan Wi-Fi <code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code> dengan IP tetap <strong><code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code></strong>. Jalur ini kebal terhadap <em>Client Isolation</em> Wi-Fi kampus dan berjalan 100% luring (<em>offline</em>) karena inferensi terjadi di laptop.</p></li>
+<li><p><strong>UDP Broadcast Auto-Discovery (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>)</strong>: Saat ESP32 dan laptop berada di jaringan Wi-Fi kelas yang sama, tombol <strong>Cari Otomatis</strong> pada Web UI menemukan alamat IP terbaru secara instan.</p></li>
+<li><p><strong>mDNS Hostname (<code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code>)</strong>: Menyediakan alamat tetap yang mudah diingat meski IP DHCP berubah, disertai portal konfigurasi Wi-Fi tersimpan di NVS (<em>Non-Volatile Storage</em>) tanpa <em>flash</em> ulang.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="ringkasan-evolusi-performa-lintas-iterasi">
+<h2>4. Ringkasan Evolusi Performa Lintas Iterasi<a class="headerlink" href="#ringkasan-evolusi-performa-lintas-iterasi" title="Link to this heading">#</a></h2>
+<p>Tabel berikut merangkum seluruh perjalanan eksperimen proyek <strong>Messy Shoe CV</strong> dari awal hingga tahap produksi:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Iterasi</p></th>
+<th class="head text-left"><p>Pendekatan &amp; Representasi Fitur</p></th>
+<th class="head text-left"><p>Model Terbaik</p></th>
+<th class="head text-right"><p>Validasi CV (Train)</p></th>
+<th class="head text-right"><p>Holdout Asli (HP)</p></th>
+<th class="head text-right"><p>Simulasi Low-Res</p></th>
+<th class="head text-right"><p>Simulasi ESP32 (Blur+Abu)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Model 1.0</strong></p></td>
+<td class="text-left"><p>Handcrafted <strong>RGB (9) + GLCM (5)</strong> = 14 fitur</p></td>
+<td class="text-left"><p>K-NN Tuned (<code class="docutils literal notranslate"><span class="pre">k=11,</span> <span class="pre">p=1</span></code>)</p></td>
+<td class="text-right"><p>72,79% <em>(baseline 71,38% ± 6,73%)</em></p></td>
+<td class="text-right"><p>75,00% <em>(baseline 83,33%)</em></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Hybrid (<code class="docutils literal notranslate"><span class="pre">model.yolo</span></code>)</strong></p></td>
+<td class="text-left"><p>Handcrafted <strong>RGB + GLCM + HOG + LBP</strong> = 33 fitur <em>(Ablation E5)</em></p></td>
+<td class="text-left"><p>SVM (RBF) (<code class="docutils literal notranslate"><span class="pre">C=100,</span> <span class="pre">γ=0.01</span></code>)</p></td>
+<td class="text-right"><p>81,94% ± 10,52%</p></td>
+<td class="text-right"><p>71,79% <em>(split 80/20, 39 uji)</em></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Model 2.0 (ML)</strong></p></td>
+<td class="text-left"><p><strong>YOLOv8 Deep Embeddings (256-dim)</strong> + ML</p></td>
+<td class="text-left"><p>Logistic Regression</p></td>
+<td class="text-right"><p><strong>94,29% ± 3,12%</strong></p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p>88,89%</p></td>
+<td class="text-right"><p>58,33%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Pure YOLO v1</strong></p></td>
+<td class="text-left"><p><strong>End-to-End YOLOv8n-cls</strong> (158 train asli)</p></td>
+<td class="text-left"><p>YOLOv8n-cls</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p><strong>100,00%</strong></p></td>
+<td class="text-right"><p>61,11%</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Model 2.1 (ML)</strong></p></td>
+<td class="text-left"><p><strong>YOLOv8 Deep Embeddings (256-dim)</strong> pada 632 train multi-skenario</p></td>
+<td class="text-left"><p><strong>SVM RBF (<code class="docutils literal notranslate"><span class="pre">C=2.0</span></code>)</strong></p></td>
+<td class="text-right"><p><strong>92,90% ± 3,58%</strong> <em>(GroupKFold)</em></p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Pure YOLO v2</strong></p></td>
+<td class="text-left"><p><strong>End-to-End YOLOv8n-cls</strong> fine-tuned pada 632 train multi-skenario</p></td>
+<td class="text-left"><p><strong>YOLOv8n-cls v2</strong></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+<td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="keterbatasan-rekomendasi-pengembangan-lanjutan">
+<h2>5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan<a class="headerlink" href="#keterbatasan-rekomendasi-pengembangan-lanjutan" title="Link to this heading">#</a></h2>
+<p>Meskipun hasil pada holdout test dan simulasi ESP32 mencapai akurasi 100%, beberapa keterbatasan penting perlu dicatat secara objektif:</p>
+<ol class="arabic simple">
+<li><p><strong>Ukuran Dataset Relatif Kecil (194 Citra Asli / 58 Grup)</strong>: Ukuran holdout test hanya 36 citra (13 grup unik). Meskipun pembagian bebas kebocoran grup (<em>Stratified Group Split</em>) telah ditegakkan, performa di lingkungan rak sepatu yang benar-benar baru (pencahayaan ekstrem, sudut kamera dari atas, jenis rak berbeda) tetap perlu diuji dengan dataset lapangan yang lebih besar.</p></li>
+<li><p><strong>Keberadaan 9 Grup Duplikat pada Dataset Mentah</strong>: Audit hash MD5 mendeteksi 19 berkas duplikat dalam kelas yang sama; pada pengumpulan data versi berikutnya, deduplikasi sebaiknya dilakukan sebelum pelatihan.</p></li>
+<li><p><strong>Evaluasi Kamera ESP32 Berbasis Simulasi Sintetis</strong>: Ketahanan Model 2.1 dibuktikan pada simulasi degradasi OV3660/OV2640 (<code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>). Langkah lanjutan yang disarankan adalah mengumpulkan minimal 100–200 foto langsung dari perangkat ESP32-S3 CAM nyata di lokasi rak sepatu sebagai set validasi lapangan (<em>real-world test set</em>).</p></li>
+<li><p><strong>Klasifikasi Tingkat Citra vs Deteksi Objek Sepatu</strong>: Sistem saat ini menilai kondisi keseluruhan rak (berantakan vs rapi). Apabila di masa depan diperlukan penghitungan jumlah sepatu atau penandaan posisi sepatu yang keluar dari rak, dataset perlu diberi anotasi <em>bounding box</em> kelas <code class="docutils literal notranslate"><span class="pre">shoe</span></code> agar Mode 2 YOLO Object Detection dapat diaktifkan.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="kesimpulan-akhir">
+<h2>6. Kesimpulan Akhir<a class="headerlink" href="#kesimpulan-akhir" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Keterbatasan Fitur Handcrafted Terbukti Secara Empiris</strong>: Fitur tradisional warna RGB dan tekstur GLCM (Model 1.0, 14 fitur) maupun perluasannya dengan HOG dan LBP (Hybrid E5, 33 fitur) mencapai akurasi uji di kisaran <strong>71,79%–75,00%</strong>. Hal ini disebabkan warna dan tekstur lantai/rak yang sangat mirip antar kelas, sehingga informasi struktural dan orientasi objek sepatu tidak tertangkap optimal.</p></li>
+<li><p><strong>Pergeseran ke YOLOv8 Meningkatkan Akurasi Secara Dramatis</strong>: Memanfaatkan backbone <em>deep learning</em> <strong>YOLOv8n-cls</strong>—baik melalui ekstraksi 256 <em>deep latent embeddings</em> + Logistic Regression (<strong>Model 2.0</strong>, ukuran classifier hanya ~9,5 KB) maupun pelatihan <em>end-to-end</em> (<strong>Pure YOLO v1</strong>)—meningkatkan akurasi holdout test (36 citra bebas <em>data leakage</em>) menjadi <strong>100,00% (Precision 100%, Recall 100%, F1 100%)</strong>.</p></li>
+<li><p><strong>Adaptasi <em>Domain Shift</em> Sangat Krusial untuk Deployment IoT</strong>: Pengujian silang membuktikan bahwa model yang sempurna pada foto ponsel (100%) dapat anjlok drastis ke <strong>58,33%–61,11%</strong> saat menerima foto buram, beresolusi rendah, dan berona pucat khas kamera ESP32-CAM. Pelatihan ulang dengan simulasi 4 skenario degradasi pada <strong>Model 2.1 ML (SVM RBF C=2.0)</strong> dan <strong>Pure YOLO v2</strong> berhasil memulihkan ketahanan ke <strong>100,00%</strong> di seluruh skenario (<code class="docutils literal notranslate"><span class="pre">val_orig</span></code>, <code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, dan <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>) tanpa mengorbankan performa pada foto tajam.</p></li>
+<li><p><strong>Sistem Siap Pakai <em>End-to-End</em></strong>: Seluruh hasil pemodelan berhasil diintegrasikan ke dalam aplikasi web <strong>ShoeSense (FastAPI + Docker port 8087)</strong> dan firmware universal <strong>ESP32-S3 CAM (Pull Mode + Auto-Discovery)</strong>, sehingga proyek tidak berhenti pada eksperimen notebook melainkan terwujud menjadi purwarupa sistem pemantau kerapian rak sepatu otomatis yang utuh.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-shoesense-fastapi">1. Arsitektur Aplikasi Web — ShoeSense (FastAPI)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitur-utama-antarmuka-web">1.1 Fitur Utama Antarmuka Web</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-endpoint-rest-api">1.2 Daftar Endpoint REST API</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose">2. Kontainerisasi dengan Docker &amp; Docker Compose</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tiga-jalur-koneksi-anti-gagal">Tiga Jalur Koneksi Anti-Gagal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">4. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">6. Kesimpulan Akhir</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Rifqi Fairurrafi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

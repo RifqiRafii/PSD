@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab &#8212; Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'audio-4-implementasi-deployment-kesimpulan';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)" href="sepatu-0-pengantar-dan-business-understanding.html" />
+    <link rel="prev" title="Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab" href="audio-3-modeling-evaluasi-evolusi-model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyek Sains Data - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyek Sains Data - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Proyek Sains Data
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pengantar-analisis-polutan-bangkalan.html">Pengantar Analisis Polutan Kabupaten Bangkalan</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data.html">Ekstraksi Data Kualitas Udara - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1-ekstraksi-data-kecamatan.html">Ekstraksi Data Polutan - Kecamatan Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-preprocessing-ekstraksi-fitur_TSFEL.html">Preprocessing dan Ekstraksi 68 Fitur TSFEL - Tiga Polutan Kecamatan Bangkalan</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="2-business-understanding-bangkalan.html">Business Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3-data-understanding-bangkalan.html">Data Understanding - Kabupaten Bangkalan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4-modeling-kmeans-clustering.html">Modeling - K-Means Clustering pada Gabungan 3 Polutan (204 Fitur TSFEL) &amp; Analisis Multi-Dimensi (203, 74, 37)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uts-pengantar-lulc-kebijakan.html">UTS SIG: Data Understanding &amp; Kebijakan LULC Jawa Timur</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Klasifikasi_Tutupan_Lahan_Multikelas_Jatim.html">Klasifikasi Tutupan Lahan Multikelas Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_lulc_jatim.html">Klasifikasi Penggunaan dan Penutup Lahan Jawa Timur menggunakan Sentinel-2A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="klasifikasi_tutupan_lahan_6_kelas.html">Klasifikasi Tutupan Lahan 6 Kelas Menggunakan Sentinel-2 dan Random Forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-band-sentinel2a-ekstraksi-fitur.html">UTS SIG: Karakteristik Band Sentinel-2A &amp; Ekstraksi Fitur Spektral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-koleksi-data-dan-pemodelan-ml.html">UTS SIG: Koleksi Data, Eksperimen Machine Learning &amp; Evaluasi Akurasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uts-visualisasi-spasial-dan-kebijakan.html">UTS SIG: Visualisasi Spasial Google Satelit WMS, Deployment Streamlit &amp; Kebijakan Tata Ruang</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="audio-0-pengantar-silentguard-lab.html">Klasifikasi Kebisingan Laboratorium Real-Time (SilentGuard Lab)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="audio-1-business-understanding-silentguard.html">Business Understanding – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-2-data-understanding-ekstraksi-fitur.html">Data Understanding &amp; Ekstraksi 107 Fitur Akustik – SilentGuard Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio-3-modeling-evaluasi-evolusi-model.html">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="sepatu-0-pengantar-dan-business-understanding.html">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-2-ekstraksi-fitur-dan-modeling-baseline.html">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sepatu-4-deployment-webapp-esp32-dan-kesimpulan.html">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Faudio-4-implementasi-deployment-kesimpulan.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/audio-4-implementasi-deployment-kesimpulan.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Implementasi Web Real-Time, Deployment, & Kesimpulan – SilentGuard Lab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-sistem-web-real-time">1. Arsitektur Sistem Web Real-Time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-data-end-to-end">Alur Data End-to-End</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-tech-stack">Ringkasan <em>Tech Stack</em></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penangkapan-audio-non-blocking-audioworklet-privasi">2. Penangkapan Audio Non-Blocking (<code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code>) &amp; Privasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrak-api-backend-jaminan-paritas-model">3. Kontrak API Backend &amp; Jaminan Paritas Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-utama-inferensi-kesehatan">Endpoint Utama Inferensi &amp; Kesehatan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uji-paritas-otomatis-traininginference-parity">Uji Paritas Otomatis (<em>Training–Inference Parity</em>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesin-alarm-histeresis-dua-tingkat-alarm-state-machine">4. Mesin Alarm Histeresis Dua Tingkat (<code class="docutils literal notranslate"><span class="pre">Alarm</span> <span class="pre">State</span> <span class="pre">Machine</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#panel-admin-keamanan-perekaman-21-atribut-kejadian-keramaian">5. Panel Admin, Keamanan, &amp; Perekaman 21 Atribut Kejadian Keramaian</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keamanan-autentikasi">Keamanan Autentikasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enam-parameter-operasional-live-tanpa-restart-server">Enam Parameter Operasional <em>Live</em> (Tanpa Restart Server)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skema-21-atribut-kejadian-keramaian-crowd-events-ekspor-csv">Skema 21 Atribut Kejadian Keramaian (<code class="docutils literal notranslate"><span class="pre">crowd_events</span></code>) &amp; Ekspor CSV</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-kinerja-operasional-latensi-real-time">6. Evaluasi Kinerja Operasional &amp; Latensi Real-Time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containerisasi-deployment-docker-compose">7. Containerisasi &amp; Deployment Docker Compose</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-dan-arah-pengembangan-lanjutan">8. Keterbatasan dan Arah Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir-proyek">9. Kesimpulan Akhir Proyek</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="implementasi-web-real-time-deployment-kesimpulan-silentguard-lab">
+<h1>Implementasi Web Real-Time, Deployment, &amp; Kesimpulan – SilentGuard Lab<a class="headerlink" href="#implementasi-web-real-time-deployment-kesimpulan-silentguard-lab" title="Link to this heading">#</a></h1>
+<p>Setelah <strong>Model 3.0 Soft Voting Ensemble</strong> divalidasi dengan akurasi <em>holdout</em> <strong>97,50%</strong> dan 5-fold CV <strong>95,00% ± 1,58%</strong>, tahap terakhir kerangka kerja <strong>CRISP-DM (<em>Deployment</em>)</strong> mengintegrasikan model tersebut ke dalam aplikasi pemantau kebisingan laboratorium <em>real-time</em> berbasis web bernama <strong>SilentGuard Lab</strong>.</p>
+<hr class="docutils" />
+<section id="arsitektur-sistem-web-real-time">
+<h2>1. Arsitektur Sistem Web Real-Time<a class="headerlink" href="#arsitektur-sistem-web-real-time" title="Link to this heading">#</a></h2>
+<p><strong>SilentGuard Lab</strong> memisahkan lapisan antarmuka pengguna (<em>frontend</em>) dari lapisan inferensi <em>machine learning</em> dan penyimpanan telemetri (<em>backend</em>) sehingga setiap komponen ringan, aman, dan mudah di-deploy melalui Docker Compose.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/arsitektur_silentguard.png"><img alt="_images/arsitektur_silentguard.png" src="_images/arsitektur_silentguard.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Arsitektur menyeluruh sistem pemantauan kebisingan real-time SilentGuard Lab: penangkapan audio non-blocking via AudioWorklet, inferensi Soft Voting Ensemble di FastAPI, mesin alarm histeresis dua tingkat, serta panel admin dan basis data SQLite.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="alur-data-end-to-end">
+<h3>Alur Data End-to-End<a class="headerlink" href="#alur-data-end-to-end" title="Link to this heading">#</a></h3>
+</section>
+<section id="ringkasan-tech-stack">
+<h3>Ringkasan <em>Tech Stack</em><a class="headerlink" href="#ringkasan-tech-stack" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Lapisan</p></th>
+<th class="head text-left"><p>Teknologi &amp; Versi</p></th>
+<th class="head text-left"><p>Peran Utama</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Frontend</strong></p></td>
+<td class="text-left"><p>Next.js 16.4 (App Router), React 19, TypeScript (<code class="docutils literal notranslate"><span class="pre">strict</span></code>), Tailwind CSS v4, GSAP</p></td>
+<td class="text-left"><p>Dashboard pemantauan <em>always-on</em>, visualisasi waveform 60 FPS, mesin alarm, dan Panel Admin (<code class="docutils literal notranslate"><span class="pre">/admin</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Audio Browser</strong></p></td>
+<td class="text-left"><p>Web Audio API (<code class="docutils literal notranslate"><span class="pre">getUserMedia</span></code>, <code class="docutils literal notranslate"><span class="pre">AnalyserNode</span></code>, <code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code>)</p></td>
+<td class="text-left"><p>Penangkapan audio <em>non-blocking</em> pada <em>thread</em> terdedikasi dan pengemasan <em>buffer</em> PCM mono 22.050 Hz.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Backend API</strong></p></td>
+<td class="text-left"><p>FastAPI 0.115, Uvicorn 0.34, Python 3.10+</p></td>
+<td class="text-left"><p>Validasi <em>payload</em> audio, ekstraksi 107 fitur, inferensi Model 3.0, autentikasi admin, dan ekspor CSV.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Machine Learning</strong></p></td>
+<td class="text-left"><p>scikit-learn 1.6.1, LightGBM, librosa 0.10.2, numpy, joblib</p></td>
+<td class="text-left"><p>Ekstraksi fitur paritas penuh (<code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code>) dan inferensi <em>Soft Voting Ensemble</em> (<code class="docutils literal notranslate"><span class="pre">backend/inference.py</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Basis Data</strong></p></td>
+<td class="text-left"><p>SQLite 3 (mode <em>Write-Ahead Logging</em> / WAL)</p></td>
+<td class="text-left"><p>Penyimpanan persisten akun admin, sesi login, 6 parameter pengaturan global, dan 21 atribut <code class="docutils literal notranslate"><span class="pre">crowd_events</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Deployment</strong></p></td>
+<td class="text-left"><p>Docker (multi-stage, <em>non-root user</em>) &amp; Docker Compose</p></td>
+<td class="text-left"><p>Menjalankan container <code class="docutils literal notranslate"><span class="pre">frontend</span></code> (port publik <code class="docutils literal notranslate"><span class="pre">8007</span></code>) dan <code class="docutils literal notranslate"><span class="pre">backend</span></code> (port internal <code class="docutils literal notranslate"><span class="pre">8000</span></code>) + volume <code class="docutils literal notranslate"><span class="pre">silentguard-data</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="penangkapan-audio-non-blocking-audioworklet-privasi">
+<h2>2. Penangkapan Audio Non-Blocking (<code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code>) &amp; Privasi<a class="headerlink" href="#penangkapan-audio-non-blocking-audioworklet-privasi" title="Link to this heading">#</a></h2>
+<p>Pada sisi browser (<code class="docutils literal notranslate"><span class="pre">frontend/lib/audio-capture.ts</span></code>), perekaman suara dari mikrofon diproses melalui <strong><code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code></strong> dan bukan <code class="docutils literal notranslate"><span class="pre">ScriptProcessorNode</span></code> konvensional:</p>
+<ul class="simple">
+<li><p><strong>Bebas <em>jank</em> pada antarmuka:</strong> <code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code> berjalan di <em>dedicated audio rendering thread</em>, sementara <code class="docutils literal notranslate"><span class="pre">AnalyserNode</span></code> merender grafik <em>waveform</em> di kanvas secara lokal pada <strong>60 FPS</strong> dengan beban CPU stabil di bawah <strong>2%</strong>.</p></li>
+<li><p><strong>Jendela geser (<em>sliding window</em>):</strong> Setiap <strong>1,0 detik</strong> (<code class="docutils literal notranslate"><span class="pre">HOP_SECONDS</span> <span class="pre">=</span> <span class="pre">1.0</span></code>), sistem mengambil potongan <strong>5,0 detik</strong> audio mono <em>float32</em> (<code class="docutils literal notranslate"><span class="pre">110.250</span> <span class="pre">sampel</span></code> = <code class="docutils literal notranslate"><span class="pre">441.000</span> <span class="pre">bytes</span></code> pada 22.050 Hz), menerapkan faktor penguatan sensitivitas mikrofon (<code class="docutils literal notranslate"><span class="pre">micGain</span></code>, default <code class="docutils literal notranslate"><span class="pre">2,5x</span></code>), lalu mengirimkannya melalui <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/predict</span></code> (diteruskan Next.js rewrite ke FastAPI <em>same-origin</em>).</p></li>
+<li><p><strong>Penghalusan skor (<em>smoothing</em>):</strong> Probabilitas mentah dari backend dihaluskan dengan rata-rata bergerak (<code class="docutils literal notranslate"><span class="pre">SMOOTHING_WINDOW</span> <span class="pre">=</span> <span class="pre">2</span></code>) agar jarum persentase keramaian stabil dan nyaman dibaca.</p></li>
+<li><p><strong>Prinsip privasi (<em>privacy-by-design</em>):</strong> Audio diproses sepenuhnya di memori sementara (<em>in-memory</em>), <strong>tidak pernah ditulis ke disk, tidak dicatat ke log, dan tidak dikirim ke layanan pihak ketiga</strong>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="kontrak-api-backend-jaminan-paritas-model">
+<h2>3. Kontrak API Backend &amp; Jaminan Paritas Model<a class="headerlink" href="#kontrak-api-backend-jaminan-paritas-model" title="Link to this heading">#</a></h2>
+<p>Saat server FastAPI mulai berjalan (<code class="docutils literal notranslate"><span class="pre">lifespan</span></code> di <code class="docutils literal notranslate"><span class="pre">backend/main.py</span></code>), backend secara otomatis:</p>
+<ol class="arabic simple">
+<li><p>Menginisialisasi skema SQLite dan akun admin awal (jika <code class="docutils literal notranslate"><span class="pre">ADMIN_PASSWORD</span></code> diisi).</p></li>
+<li><p>Memuat artefak <code class="docutils literal notranslate"><span class="pre">backend/models/MODEL_KLASIFIKASIV3-0.joblib</span></code> <strong>satu kali ke memori</strong>.</p></li>
+<li><p>Memvalidasi versi (<code class="docutils literal notranslate"><span class="pre">3.0</span></code>), jumlah fitur (<code class="docutils literal notranslate"><span class="pre">107</span></code>), struktur <code class="docutils literal notranslate"><span class="pre">VotingClassifier(voting='soft')</span></code>, jumlah fitur terseleksi (<code class="docutils literal notranslate"><span class="pre">svm:</span> <span class="pre">70,</span> <span class="pre">lgb:</span> <span class="pre">60,</span> <span class="pre">et:</span> <span class="pre">65</span></code>), serta <em>threshold</em> keputusan (<code class="docutils literal notranslate"><span class="pre">0.50</span></code>).</p></li>
+<li><p>Menjalankan <em>warm-up dummy inference</em> agar latensi permintaan pertama langsung cepat.</p></li>
+</ol>
+<section id="endpoint-utama-inferensi-kesehatan">
+<h3>Endpoint Utama Inferensi &amp; Kesehatan<a class="headerlink" href="#endpoint-utama-inferensi-kesehatan" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Metode</p></th>
+<th class="head text-left"><p>Endpoint</p></th>
+<th class="head text-left"><p>Deskripsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/health</span></code></p></td>
+<td class="text-left"><p>Memverifikasi status server, versi model (<code class="docutils literal notranslate"><span class="pre">3.0</span></code>), nama artefak, jumlah fitur (<code class="docutils literal notranslate"><span class="pre">107</span></code>), seleksi fitur per estimator, dan <em>threshold</em> (<code class="docutils literal notranslate"><span class="pre">0.50</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/predict</span></code></p></td>
+<td class="text-left"><p>Menerima <code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code> (<code class="docutils literal notranslate"><span class="pre">X-Audio-Format:</span> <span class="pre">float32le</span></code>, <code class="docutils literal notranslate"><span class="pre">X-Sample-Rate:</span> <span class="pre">22050</span></code>), mengembalikan <code class="docutils literal notranslate"><span class="pre">noise_probability</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, dan <code class="docutils literal notranslate"><span class="pre">processing_ms</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Contoh respons <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/predict</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;noise_probability&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.73</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;berisik&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;processing_ms&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="uji-paritas-otomatis-traininginference-parity">
+<h3>Uji Paritas Otomatis (<em>Training–Inference Parity</em>)<a class="headerlink" href="#uji-paritas-otomatis-traininginference-parity" title="Link to this heading">#</a></h3>
+<p>Agar tidak terjadi <em>training-serving skew</em>, proyek menyediakan rangkaian pengujian otomatis di <code class="docutils literal notranslate"><span class="pre">backend/tests/test_parity.py</span></code> yang memastikan:</p>
+<ol class="arabic simple">
+<li><p><strong>Identitas biner SHA-256:</strong> Salinan <code class="docutils literal notranslate"><span class="pre">backend/models/MODEL_KLASIFIKASIV3-0.joblib</span></code> identik byte-per-byte dengan hasil pelatihan di <code class="docutils literal notranslate"><span class="pre">model3.0/MODEL_KLASIFIKASIV3-0.joblib</span></code>.</p></li>
+<li><p><strong>Skema 107 fitur identik:</strong> <code class="docutils literal notranslate"><span class="pre">backend/features.py</span></code> menghasilkan tepat 107 nama fitur yang cocok 100% dengan metadata bundle.</p></li>
+<li><p><strong>Golden Reference Parity (<code class="docutils literal notranslate"><span class="pre">golden.json</span></code>):</strong> Prediksi backend pada rekaman uji referensi wajib memiliki selisih probabilitas <strong><code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0,01</span></code></strong> terhadap keluaran notebook pelatihan.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="mesin-alarm-histeresis-dua-tingkat-alarm-state-machine">
+<h2>4. Mesin Alarm Histeresis Dua Tingkat (<code class="docutils literal notranslate"><span class="pre">Alarm</span> <span class="pre">State</span> <span class="pre">Machine</span></code>)<a class="headerlink" href="#mesin-alarm-histeresis-dua-tingkat-alarm-state-machine" title="Link to this heading">#</a></h2>
+<p>Untuk menghindari alarm yang berkedip-kedip atau berbunyi impulsif akibat suara sesaat (kursi tergeser, batuk, benda jatuh), logika peringatan dikendalikan oleh <strong>Alarm State Machine</strong> (<code class="docutils literal notranslate"><span class="pre">frontend/lib/alarm-machine.ts</span></code>) yang diuji oleh <strong>8 skenario unit test otomatis (<code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">test</span></code>)</strong>:</p>
+<p>Mekanisme utama anti-<em>flapping</em>:</p>
+<ul class="simple">
+<li><p><strong>Jeda Konfirmasi (<code class="docutils literal notranslate"><span class="pre">confirmDelaySeconds</span></code>, bawaan 3 detik):</strong> Skor harus bertahan di atas ambang selama 3 detik penuh sebelum alarm pertama kali dibunyikan.</p></li>
+<li><p><strong>Waktu Tahan Tenang (<code class="docutils literal notranslate"><span class="pre">calmHoldSeconds</span></code>, bawaan 3 detik):</strong> Setelah alarm berbunyi, jeda diam singkat 1–2 detik tidak langsung mereset status ke <code class="docutils literal notranslate"><span class="pre">AMAN</span></code>; ruangan harus tenang konsisten minimal 3 detik.</p></li>
+<li><p><strong>Jeda Pengulangan (<code class="docutils literal notranslate"><span class="pre">alarmRepeatSeconds</span></code>, bawaan 10 detik):</strong> Bila ruangan terus gaduh, peringatan diulang berkala setiap 10 detik secara teratur, tidak terus-menerus tanpa henti.</p></li>
+<li><p><strong>Eskalasi Langsung (<code class="docutils literal notranslate"><span class="pre">JUMP_TO_ALARM_2</span> <span class="pre">=</span> <span class="pre">true</span></code>):</strong> Lonjakan drastis <span class="math notranslate nohighlight">\(\ge 75\%\)</span> langsung memicu jalur Peringatan 2 dengan halo visual merah dan prioritas interupsi tinggi.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="panel-admin-keamanan-perekaman-21-atribut-kejadian-keramaian">
+<h2>5. Panel Admin, Keamanan, &amp; Perekaman 21 Atribut Kejadian Keramaian<a class="headerlink" href="#panel-admin-keamanan-perekaman-21-atribut-kejadian-keramaian" title="Link to this heading">#</a></h2>
+<p>Modul tata kelola <strong>Panel Admin</strong> (<code class="docutils literal notranslate"><span class="pre">/admin</span></code>, <code class="docutils literal notranslate"><span class="pre">backend/admin_routes.py</span></code>, <code class="docutils literal notranslate"><span class="pre">backend/db.py</span></code>, <code class="docutils literal notranslate"><span class="pre">backend/security.py</span></code>) menyediakan kendali penuh bagi pengelola laboratorium:</p>
+<section id="keamanan-autentikasi">
+<h3>Keamanan Autentikasi<a class="headerlink" href="#keamanan-autentikasi" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Login menggunakan <strong><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/auth/login</span></code></strong> dengan kata sandi di-<em>hash</em> memakai <strong><code class="docutils literal notranslate"><span class="pre">scrypt</span></code></strong>.</p></li>
+<li><p>Sesi dikelola melalui <strong>cookie HTTP-only</strong> (<code class="docutils literal notranslate"><span class="pre">sg_session</span></code>, masa berlaku 12 jam) dengan proteksi <em><strong>rate limiting</strong></em> (maksimal 5 kegagalan login per 5 menit).</p></li>
+<li><p>Perekaman kejadian keramaian dari dashboard menggunakan <strong>token kejadian terautentikasi</strong> (<em>hashed token</em> pada kolom <code class="docutils literal notranslate"><span class="pre">event_token_hash</span></code>) untuk mencegah manipulasi riwayat.</p></li>
+</ul>
+</section>
+<section id="enam-parameter-operasional-live-tanpa-restart-server">
+<h3>Enam Parameter Operasional <em>Live</em> (Tanpa Restart Server)<a class="headerlink" href="#enam-parameter-operasional-live-tanpa-restart-server" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Parameter</p></th>
+<th class="head text-center"><p>Nilai Bawaan</p></th>
+<th class="head text-center"><p>Rentang Valid</p></th>
+<th class="head text-left"><p>Fungsi Operasional</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">threshold1</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">60%</span></code></p></td>
+<td class="text-center"><p>10% – 100%</p></td>
+<td class="text-left"><p>Ambang skor pemicu Peringatan 1 (<code class="docutils literal notranslate"><span class="pre">alarm60%.mp3</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">threshold2</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">75%</span></code></p></td>
+<td class="text-center"><p>10% – 100%</p></td>
+<td class="text-left"><p>Ambang skor pemicu Peringatan 2 (<code class="docutils literal notranslate"><span class="pre">alarm80%.mp3</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">calmHoldSeconds</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">dtk</span></code></p></td>
+<td class="text-center"><p>1 – 30 dtk</p></td>
+<td class="text-left"><p>Durasi tenang berturut-turut sebelum status kembali <code class="docutils literal notranslate"><span class="pre">AMAN</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">confirmDelaySeconds</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">dtk</span></code></p></td>
+<td class="text-center"><p>0 – 30 dtk</p></td>
+<td class="text-left"><p>Jeda konfirmasi sebelum alarm berbunyi (anti lonjakan sesaat).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">alarmRepeatSeconds</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">dtk</span></code></p></td>
+<td class="text-center"><p>5 – 60 dtk</p></td>
+<td class="text-left"><p>Interval pengulangan alarm selama ruangan masih ramai.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">micGain</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">2,5x</span></code></p></td>
+<td class="text-center"><p>0,5x – 5,0x</p></td>
+<td class="text-left"><p>Penguatan sensitivitas mikrofon sesuai akustik ruangan.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="skema-21-atribut-kejadian-keramaian-crowd-events-ekspor-csv">
+<h3>Skema 21 Atribut Kejadian Keramaian (<code class="docutils literal notranslate"><span class="pre">crowd_events</span></code>) &amp; Ekspor CSV<a class="headerlink" href="#skema-21-atribut-kejadian-keramaian-crowd-events-ekspor-csv" title="Link to this heading">#</a></h3>
+<p>Setiap kali kondisi ramai terjadi, sistem secara otomatis mencatat riwayat ke tabel <code class="docutils literal notranslate"><span class="pre">crowd_events</span></code> di SQLite (diperbarui tiap 5 detik selama berlangsung, dan otomatis ditandai <code class="docutils literal notranslate"><span class="pre">Terputus</span></code> jika tidak ada pembaruan &gt; 30 detik). Admin dapat memfilter berdasarkan rentang tanggal, level, atau status, lalu mengunduhnya melalui <strong><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/admin/events/export</span></code></strong> dalam format <strong>CSV RFC 4180</strong> maupun <strong>CSV Excel Indonesia</strong> (pemisah <code class="docutils literal notranslate"><span class="pre">;</span></code> dan koma desimal).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Kelompok Atribut</p></th>
+<th class="head text-left"><p>Nama Kolom pada <code class="docutils literal notranslate"><span class="pre">crowd_events</span></code></p></th>
+<th class="head text-left"><p>Informasi yang Direkam</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Waktu &amp; Kalender (5)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tanggal</span></code>, <code class="docutils literal notranslate"><span class="pre">hari</span></code>, <code class="docutils literal notranslate"><span class="pre">jam_mulai</span></code>, <code class="docutils literal notranslate"><span class="pre">jam_selesai</span></code>, <code class="docutils literal notranslate"><span class="pre">jam_puncak</span></code></p></td>
+<td class="text-left"><p>Tanggal, nama hari (zona waktu lab WIB/WITA/WIT), waktu mulai, selesai, dan puncak keramaian.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Durasi (2)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">durasi_ramai_detik</span></code>, <code class="docutils literal notranslate"><span class="pre">durasi_sangat_ramai_detik</span></code></p></td>
+<td class="text-left"><p>Lama total kondisi ramai (<span class="math notranslate nohighlight">\(\ge\)</span> Ambang 1) dan sangat ramai (<span class="math notranslate nohighlight">\(\ge\)</span> Ambang 2).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Skor &amp; Energi (4)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skor_puncak</span></code>, <code class="docutils literal notranslate"><span class="pre">skor_rata_rata</span></code>, <code class="docutils literal notranslate"><span class="pre">rms_dbfs_rata_rata</span></code>, <code class="docutils literal notranslate"><span class="pre">rms_dbfs_maksimum</span></code></p></td>
+<td class="text-left"><p>Skor keramaian puncak/rata-rata (0–100) serta energi sinyal rata-rata &amp; maksimum (dBFS).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Respons Alarm (4)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">alarm_1</span></code>, <code class="docutils literal notranslate"><span class="pre">alarm_2</span></code>, <code class="docutils literal notranslate"><span class="pre">jam_alarm_pertama</span></code>, <code class="docutils literal notranslate"><span class="pre">detik_ke_alarm_pertama</span></code></p></td>
+<td class="text-left"><p>Jumlah pemicuan alarm level 1 &amp; 2, waktu alarm pertama, dan selisih detik dari awal kejadian.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Status &amp; Level (2)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">level_tertinggi</span></code>, <code class="docutils literal notranslate"><span class="pre">status_kejadian</span></code></p></td>
+<td class="text-left"><p>Level puncak (<code class="docutils literal notranslate"><span class="pre">Menunggu</span></code>, <code class="docutils literal notranslate"><span class="pre">Peringatan</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">Peringatan</span> <span class="pre">2</span></code>) dan status akhir (<code class="docutils literal notranslate"><span class="pre">Selesai</span></code>, <code class="docutils literal notranslate"><span class="pre">Berlangsung</span></code>, <code class="docutils literal notranslate"><span class="pre">Terputus</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Snapshot Konfigurasi (3)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ambang_1</span></code>, <code class="docutils literal notranslate"><span class="pre">ambang_2</span></code>, <code class="docutils literal notranslate"><span class="pre">mic_gain</span></code></p></td>
+<td class="text-left"><p>Rekaman konfigurasi yang berlaku saat kejadian (penting agar analisis historis tetap akurat meski setelan diubah).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Audit Internal (1)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">id</span></code> <em>(+ timestamp &amp; token hash)</em></p></td>
+<td class="text-left"><p>Identitas unik kejadian pada tabel SQLite.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="evaluasi-kinerja-operasional-latensi-real-time">
+<h2>6. Evaluasi Kinerja Operasional &amp; Latensi Real-Time<a class="headerlink" href="#evaluasi-kinerja-operasional-latensi-real-time" title="Link to this heading">#</a></h2>
+<p>Pengujian <em>benchmark</em> pada server backend FastAPI untuk setiap jendela audio 5 detik (110.250 sampel <em>float32</em>) menunjukkan profil latensi sebagai berikut:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Tahap Pemrosesan per Jendela 5 Detik</p></th>
+<th class="head text-center"><p>Waktu Komputasi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1. Pembacaan <em>buffer</em> PCM &amp; validasi sinyal</p></td>
+<td class="text-center"><p><strong>1,2 ms</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2. Ekstraksi 107 fitur akustik (<code class="docutils literal notranslate"><span class="pre">librosa</span></code> STFT, RMS, 20 MFCC, spektral, 7 rasio dinamis)</p></td>
+<td class="text-center"><p><strong>41,5 ± 4,2 ms</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3. Seleksi fitur internal &amp; inferensi <em>Soft Voting Ensemble</em> (SVM + LightGBM + Extra Trees)</p></td>
+<td class="text-center"><p><strong>8,3 ± 1,1 ms</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Total Latensi Backend</strong></p></td>
+<td class="text-center"><p><strong>~51,0 ms</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Total Siklus End-to-End di LAN Laboratorium (+5–12 ms jaringan)</strong></p></td>
+<td class="text-center"><p><strong>&lt; 70 ms</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Karena total waktu siklus (<strong>&lt; 70 ms</strong>) jauh di bawah interval pengiriman jendela audio (<strong>1.000 ms</strong>), sistem beroperasi penuh secara <em>real-time</em> tanpa penumpukan antrean (<em>backpressure</em>).</p>
+</section>
+<hr class="docutils" />
+<section id="containerisasi-deployment-docker-compose">
+<h2>7. Containerisasi &amp; Deployment Docker Compose<a class="headerlink" href="#containerisasi-deployment-docker-compose" title="Link to this heading">#</a></h2>
+<p>Untuk mempermudah pemasangan di komputer server laboratorium, seluruh stack dikemas dalam <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> <em>multi-stage</em> dan <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>--detach
+</pre></div>
+</div>
+<p>Konfigurasi produksi mencakup:</p>
+<ul class="simple">
+<li><p><strong>Dua layanan terisolasi:</strong> <code class="docutils literal notranslate"><span class="pre">backend</span></code> (<code class="docutils literal notranslate"><span class="pre">silentguard-api:latest</span></code>, port internal <code class="docutils literal notranslate"><span class="pre">8000</span></code>, <code class="docutils literal notranslate"><span class="pre">healthcheck</span></code> memvalidasi versi Model 3.0 &amp; 107 fitur) dan <code class="docutils literal notranslate"><span class="pre">frontend</span></code> (<code class="docutils literal notranslate"><span class="pre">silentguard-web:latest</span></code>, terekspos di <strong><code class="docutils literal notranslate"><span class="pre">http://localhost:8007</span></code></strong>, menunggu <code class="docutils literal notranslate"><span class="pre">backend</span></code> berstatus <code class="docutils literal notranslate"><span class="pre">service_healthy</span></code>).</p></li>
+<li><p><strong>Persistensi data aman:</strong> Volume Docker <strong><code class="docutils literal notranslate"><span class="pre">silentguard-data</span></code></strong> dipasang ke <code class="docutils literal notranslate"><span class="pre">/app/data/silentguard.db</span></code>, sehingga pembaruan atau pembangunan ulang container tidak menghapus riwayat kejadian maupun akun admin.</p></li>
+<li><p><strong>Catatan akses lintas komputer:</strong> Karena browser membatasi <code class="docutils literal notranslate"><span class="pre">getUserMedia()</span></code> pada konteks aman (<em>secure context</em>), akses mikrofon dari perangkat lain selain <code class="docutils literal notranslate"><span class="pre">localhost</span></code> memerlukan <em>reverse proxy</em> HTTPS.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="keterbatasan-dan-arah-pengembangan-lanjutan">
+<h2>8. Keterbatasan dan Arah Pengembangan Lanjutan<a class="headerlink" href="#keterbatasan-dan-arah-pengembangan-lanjutan" title="Link to this heading">#</a></h2>
+<p>Secara objektif, beberapa keterbatasan yang dicatat dari hasil eksperimen ini adalah:</p>
+<ol class="arabic simple">
+<li><p><strong>Evaluasi per file vs per responden:</strong> Sebagian responden mahasiswa menyumbang lebih dari satu rekaman. Evaluasi utama dilakukan pada level file (dan berbasis grup file pada uji segmen 5 detik); pengujian generalisasi lintas responden/ruangan baru dapat diperkuat dengan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> berbasis ID responden dan penambahan korpus lintas ruang laboratorium.</p></li>
+<li><p><strong>Subjektivitas pelabelan awal:</strong> Label <code class="docutils literal notranslate"><span class="pre">berisik</span></code> dan <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> berasal dari anotasi persepsi manusia, bukan batas desibel terkalibrasi (SPL meter). Akibatnya, rekaman bisikan sangat pelan (<code class="docutils literal notranslate"><span class="pre">24-168_Berisik2.mp3</span></code>) berada di wilayah abu-abu secara akustik.</p></li>
+<li><p><strong>Variasi perangkat keras &amp; akustik ruang:</strong> Karakteristik respons frekuensi mikrofon, jarak penempatan, dan gema ruangan dapat memengaruhi probabilitas langsung di lapangan, yang saat ini dikompensasi secara praktis lewat kalibrasi <code class="docutils literal notranslate"><span class="pre">micGain</span></code> dan ambang alarm di Panel Admin.</p></li>
+<li><p><strong>Pemanfaatan data <code class="docutils literal notranslate"><span class="pre">crowd_events</span></code> untuk <em>active learning</em>:</strong> Data historis 21 atribut kejadian yang terkumpul di laboratorium dapat dianalisis lebih lanjut (misalnya pola jam sibuk mingguan atau integrasi kalibrasi adaptif per ruangan).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="kesimpulan-akhir-proyek">
+<h2>9. Kesimpulan Akhir Proyek<a class="headerlink" href="#kesimpulan-akhir-proyek" title="Link to this heading">#</a></h2>
+<p>Proyek <strong>SilentGuard Lab</strong> berhasil menuntaskan seluruh siklus <strong>CRISP-DM</strong> dari perumusan masalah hingga implementasi produksi untuk pemantauan kebisingan laboratorium secara <em>real-time</em>:</p>
+<ol class="arabic simple">
+<li><p><strong>Rekayasa 107 fitur akustik yang representatif:</strong> Penggabungan 10 statistik energi RMS-dB, 15 fitur spektral, 60 koefisien MFCC, 8 <em>noise-floor</em> Mel band, 7 <em>spectral contrast</em>, serta <strong>7 fitur rasio dinamis invarian-volume</strong> mampu memisahkan fluktuasi percakapan gaduh dari derau latar ruangan yang stasioner.</p></li>
+<li><p><strong>Peningkatan performa bertingkat yang terverifikasi:</strong> Mempertahankan keragaman sampel audio tanpa <em>cleaning</em> agresif, dipadukan dengan 107 fitur dan arsitektur <strong>Model 3.0 Soft Voting Ensemble (SVM RBF 50% + LightGBM 30% + Extra Trees 20%)</strong>, meningkatkan akurasi <em>holdout</em> dari <strong>91,18%</strong> (Model 1.0) dan <strong>92,68%</strong> (Model 2.0) menjadi <strong>97,50% (39/40)</strong> dengan <strong>presisi berisik 1,000 (nol <em>false alarm</em>)</strong>, kestabilan 5-fold CV tertinggi (<strong>95,00% ± 1,58%</strong>), serta validasi segmen 5 detik sebesar <strong>95,98% ± 1,54%</strong>.</p></li>
+<li><p><strong>Implementasi sistem web siap pakai di lingkungan laboratorium:</strong> Model 3.0 terintegrasi penuh ke aplikasi <strong>SilentGuard Lab</strong> (Next.js + <code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code> + FastAPI + SQLite + Docker Compose) dengan latensi <strong>&lt; 70 ms</strong>, jaminan paritas <em>training–inference</em>, prinsip privasi tanpa penyimpanan rekaman audio, mesin alarm histeresis dua tingkat, serta Panel Admin yang mendukung konfigurasi <em>live</em> dan ekspor CSV 21 atribut kejadian keramaian.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="audio-3-modeling-evaluasi-evolusi-model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modeling, Evolusi Model, &amp; Evaluasi Menyeluruh – SilentGuard Lab</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sepatu-0-pengantar-dan-business-understanding.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pengantar &amp; Business Understanding — Klasifikasi Kondisi Susunan Sepatu (ShoeSense)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-sistem-web-real-time">1. Arsitektur Sistem Web Real-Time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-data-end-to-end">Alur Data End-to-End</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-tech-stack">Ringkasan <em>Tech Stack</em></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penangkapan-audio-non-blocking-audioworklet-privasi">2. Penangkapan Audio Non-Blocking (<code class="docutils literal notranslate"><span class="pre">AudioWorklet</span></code>) &amp; Privasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrak-api-backend-jaminan-paritas-model">3. Kontrak API Backend &amp; Jaminan Paritas Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-utama-inferensi-kesehatan">Endpoint Utama Inferensi &amp; Kesehatan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uji-paritas-otomatis-traininginference-parity">Uji Paritas Otomatis (<em>Training–Inference Parity</em>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesin-alarm-histeresis-dua-tingkat-alarm-state-machine">4. Mesin Alarm Histeresis Dua Tingkat (<code class="docutils literal notranslate"><span class="pre">Alarm</span> <span class="pre">State</span> <span class="pre">Machine</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#panel-admin-keamanan-perekaman-21-atribut-kejadian-keramaian">5. Panel Admin, Keamanan, &amp; Perekaman 21 Atribut Kejadian Keramaian</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keamanan-autentikasi">Keamanan Autentikasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enam-parameter-operasional-live-tanpa-restart-server">Enam Parameter Operasional <em>Live</em> (Tanpa Restart Server)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skema-21-atribut-kejadian-keramaian-crowd-events-ekspor-csv">Skema 21 Atribut Kejadian Keramaian (<code class="docutils literal notranslate"><span class="pre">crowd_events</span></code>) &amp; Ekspor CSV</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-kinerja-operasional-latensi-real-time">6. Evaluasi Kinerja Operasional &amp; Latensi Real-Time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#containerisasi-deployment-docker-compose">7. Containerisasi &amp; Deployment Docker Compose</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-dan-arah-pengembangan-lanjutan">8. Keterbatasan dan Arah Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir-proyek">9. Kesimpulan Akhir Proyek</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Rifqi Fairurrafi
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
