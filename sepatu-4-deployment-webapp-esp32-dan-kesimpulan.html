@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir &#8212; Proyek Sains Data</title>
+    <title>Deployment Sistem (Web UI, Mode Jaga Lab, Docker, ESP32-CAM) &amp; Kesimpulan Akhir &#8212; Proyek Sains Data</title>
   
   
   
@@ -210,7 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sepatu-1-data-understanding-dan-preprocessing.html">Data Understanding &amp; Preprocessing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sepatu-2-ekstraksi-fitur-dan-modeling-baseline.html">Ekstraksi Fitur Handcrafted &amp; Modeling Baseline (Model 1.0 &amp; Hybrid)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sepatu-3-modeling-yolo-dan-adaptasi-esp32.html">Modeling YOLOv8 (Model 2.0) &amp; Adaptasi Ketahanan ESP32-CAM (Model 2.1)</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Deployment Sistem (Web UI, Mode Jaga Lab, Docker, ESP32-CAM) &amp; Kesimpulan Akhir</a></li>
 </ul>
 </details></li>
 </ul>
@@ -398,7 +398,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) & Kesimpulan Akhir</h1>
+    <h1>Deployment Sistem (Web UI, Mode Jaga Lab, Docker, ESP32-CAM) & Kesimpulan Akhir</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -413,14 +413,18 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-endpoint-rest-api">1.2 Daftar Endpoint REST API</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose">2. Kontainerisasi dengan Docker &amp; Docker Compose</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-jaga-lab-arsitektur-two-stage-computer-vision-ramah-suhu-esp32">2. Mode Jaga Lab — Arsitektur <em>Two-Stage Computer Vision</em> (Ramah Suhu ESP32)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pengaturan-operasional-pc-admin">Pengaturan Operasional PC Admin</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose-port-8087">3. Kontainerisasi dengan Docker &amp; Docker Compose (Port 8087)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">4. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tiga-jalur-koneksi-anti-gagal">Tiga Jalur Koneksi Anti-Gagal</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">4. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">6. Kesimpulan Akhir</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">5. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">6. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">7. Kesimpulan Akhir</a></li>
 </ul>
             </nav>
         </div>
@@ -432,9 +436,9 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="deployment-sistem-web-ui-docker-esp32-s3-cam-kesimpulan-akhir">
-<h1>Deployment Sistem (Web UI, Docker, ESP32-S3 CAM) &amp; Kesimpulan Akhir<a class="headerlink" href="#deployment-sistem-web-ui-docker-esp32-s3-cam-kesimpulan-akhir" title="Link to this heading">#</a></h1>
-<p>Setelah model mencapai ketahanan 100% baik pada foto ponsel tajam maupun foto simulasi kamera mikrokontroler (<strong>Model 2.1</strong>), tahap akhir proyek adalah membawa model keluar dari notebook menjadi sistem produksi lokal yang mudah dijalankan (<strong>ShoeSense Web UI + Docker</strong>) dan terhubung langsung dengan kamera perangkat keras <strong>ESP32-S3 CAM</strong>.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="deployment-sistem-web-ui-mode-jaga-lab-docker-esp32-cam-kesimpulan-akhir">
+<h1>Deployment Sistem (Web UI, Mode Jaga Lab, Docker, ESP32-CAM) &amp; Kesimpulan Akhir<a class="headerlink" href="#deployment-sistem-web-ui-mode-jaga-lab-docker-esp32-cam-kesimpulan-akhir" title="Link to this heading">#</a></h1>
+<p>Setelah model mencapai ketahanan 100% baik pada foto ponsel tajam maupun foto simulasi kamera mikrokontroler (<strong>Model 2.1</strong>), tahap akhir proyek adalah membawa model keluar dari notebook menjadi sistem operasional laboratorium yang nyata manfaatnya (<strong>ShoeSense Web UI + Mode Jaga Lab + Docker port 8087</strong>) serta terhubung langsung dengan kamera perangkat keras <strong>ESP32-CAM / ESP32-S3 CAM</strong>.</p>
 <hr class="docutils" />
 <section id="arsitektur-aplikasi-web-shoesense-fastapi">
 <h2>1. Arsitektur Aplikasi Web — ShoeSense (FastAPI)<a class="headerlink" href="#arsitektur-aplikasi-web-shoesense-fastapi" title="Link to this heading">#</a></h2>
@@ -453,11 +457,22 @@ document.write(`
 <ol class="arabic simple">
 <li><p>Unggah berkas (<em>drag &amp; drop</em>, batas 10 MB, sisi terpanjang otomatis dibatasi 1.600 px).</p></li>
 <li><p>Kamera langsung dari browser (<em>webcam</em> laptop atau kamera ponsel, termasuk tombol ganti kamera).</p></li>
-<li><p>Integrasi langsung kamera <strong>ESP32-S3 CAM</strong> melalui tab <strong>ESP32-CAM</strong> (mode jepret manual maupun pantau otomatis berkala).</p></li>
+<li><p>Integrasi kamera <strong>ESP32-CAM</strong> melalui tab <strong>ESP32-CAM</strong> dengan dua mode: <strong>Jepret &amp; Analisis (Manual)</strong> dan <strong>Mode Jaga Lab (Otomatis Berbasis Deteksi Orang Masuk)</strong>.</p></li>
 </ol>
 </li>
-<li><p><strong>Deteksi Ketajaman/Blur Otomatis</strong>: Backend menghitung skor ketajaman (<em>blur sharpness threshold</em> <code class="docutils literal notranslate"><span class="pre">45.0</span></code>) untuk memberi informasi kualitas fokus gambar kepada pengguna.</p></li>
-<li><p><strong>Contoh Gambar Validasi</strong>: Menyediakan sampel acak dari folder <code class="docutils literal notranslate"><span class="pre">model2.0/dataset_yolo_cls/val</span></code> agar pengguna dapat menguji sistem seketika tanpa menyiapkan foto sendiri.</p></li>
+<li><p><strong>Notifikasi PC Admin (Audio Rekaman MP3/WAV + Desktop Notification)</strong>:</p>
+<ul>
+<li><p>Admin lab dapat mengunggah rekaman suara peringatan sendiri (format <code class="docutils literal notranslate"><span class="pre">.mp3</span></code>, <code class="docutils literal notranslate"><span class="pre">.wav</span></code>, <code class="docutils literal notranslate"><span class="pre">.ogg</span></code>, <code class="docutils literal notranslate"><span class="pre">.m4a</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code>, maks 5 MB—misalnya rekaman <em>“Perhatian, tolong sepatu dirapikan terlebih dahulu”</em>), mengujinya lewat tombol <strong>Tes Suara</strong>, atau kembali ke bunyi <em>chime</em> bawaan.</p></li>
+<li><p>Dilengkapi <strong>Desktop Notification</strong> (pop-up sistem operasi tetap muncul meski browser diminimalkan), banner peringatan merah di dashboard, toggle <em>Mute/Unmute</em>, dan <em>cooldown</em> anti-spam.</p></li>
+</ul>
+</li>
+<li><p><strong>Dashboard Statistik &amp; Laporan Ketertiban Lab</strong>:</p>
+<ul>
+<li><p>Menampilkan 4 indikator harian secara langsung: <strong>Kunjungan Hari Ini</strong>, jumlah <strong>Rapi</strong>, jumlah <strong>Berantakan</strong>, dan <strong>Skor Kerapian Lab (%)</strong>.</p></li>
+<li><p>Riwayat kejadian disimpan persisten ke <code class="docutils literal notranslate"><span class="pre">webapp/data/guard_log.json</span></code> (lengkap dengan label pemicu <code class="docutils literal notranslate"><span class="pre">Jaga</span> <span class="pre">Auto</span></code> vs <code class="docutils literal notranslate"><span class="pre">Manual</span></code>) serta dapat diunduh sebagai laporan <strong>CSV (UTF-8 BOM)</strong> yang siap dibuka langsung di Microsoft Excel.</p></li>
+</ul>
+</li>
+<li><p><strong>Deteksi Ketajaman/Blur Otomatis &amp; Sampel Validasi</strong>: Backend menghitung varians Laplacian (<em>blur sharpness threshold</em> <code class="docutils literal notranslate"><span class="pre">45.0</span></code>) untuk memberi peringatan foto buram, serta menyediakan 6 sampel acak dari <code class="docutils literal notranslate"><span class="pre">model2.0/dataset_yolo_cls/val</span></code>.</p></li>
 </ul>
 </section>
 <section id="daftar-endpoint-rest-api">
@@ -476,7 +491,7 @@ document.write(`
 </tr>
 <tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/health</span></code></p></td>
-<td class="text-left"><p>Pemeriksaan kesehatan layanan &amp; ketersediaan berkas artefak model</p></td>
+<td class="text-left"><p>Pemeriksaan kesehatan layanan, ketersediaan model sepatu, <code class="docutils literal notranslate"><span class="pre">yolov8n.pt</span></code>, dan audio admin</p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/info</span></code></p></td>
@@ -492,7 +507,7 @@ document.write(`
 </tr>
 <tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/discover</span></code></p></td>
-<td class="text-left"><p>Memindai perangkat ESP32-S3 CAM via UDP broadcast (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>), AP <code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code>, dan mDNS <code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code></p></td>
+<td class="text-left"><p>Memindai perangkat ESP32-CAM via UDP broadcast (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>), AP <code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code>, dan mDNS <code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code></p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/camera/status</span></code></p></td>
@@ -504,11 +519,43 @@ document.write(`
 </tr>
 <tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/camera/analyze</span></code></p></td>
-<td class="text-left"><p>Menarik foto dari ESP32 → menjalankan klasifikasi → mengirim perintah LED peringatan ke ESP32</p></td>
+<td class="text-left"><p>Menarik foto bersih dari ESP32 → klasifikasi sepatu → perbarui LED ESP32 → simpan ke log &amp; statistik</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/guard/tick</span></code></p></td>
+<td class="text-left"><p><strong>Mode Jaga Lab (Tahap 1):</strong> menarik 1 frame ringan dari ESP32 &amp; menjalankan deteksi orang (<code class="docutils literal notranslate"><span class="pre">yolov8n.pt</span></code>) di PC Server</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/guard/frame</span></code></p></td>
+<td class="text-left"><p>Menampilkan pratinjau frame pantau terakhir tanpa mengirim request tambahan ke ESP32</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/guard/test-person</span></code></p></td>
+<td class="text-left"><p>Pengujian deteksi orang Tahap 1 (<code class="docutils literal notranslate"><span class="pre">yolov8n.pt</span></code>) pada gambar unggahan</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/latest</span></code></p></td>
+<td class="text-left"><p>Riwayat tangkapan terakhir, foto terbaru, dan statistik harian ketertiban lab</p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/latest</span></code></p></td>
-<td class="text-left"><p>Riwayat prediksi dan foto terakhir dari ESP32</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/stats</span></code></p></td>
+<td class="text-left"><p>Ringkasan statistik ketertiban harian (<em>total</em>, <em>rapi</em>, <em>berantakan</em>, <em>skor kerapian %</em>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/history/export</span></code></p></td>
+<td class="text-left"><p>Mengunduh seluruh log ketertiban lab dalam format <strong>CSV (UTF-8 BOM)</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/esp32/history</span></code></p></td>
+<td class="text-left"><p>Mereset riwayat log ketertiban lab tersimpan</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET/POST/DELETE</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/admin/alert-audio</span></code></p></td>
+<td class="text-left"><p>Memutar, mengunggah, atau menghapus file audio peringatan rekaman admin (<code class="docutils literal notranslate"><span class="pre">.mp3</span></code>/<code class="docutils literal notranslate"><span class="pre">.wav</span></code>/<code class="docutils literal notranslate"><span class="pre">.ogg</span></code>/<code class="docutils literal notranslate"><span class="pre">.m4a</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/admin/alert-audio/meta</span></code></p></td>
+<td class="text-left"><p>Metadata file audio peringatan yang sedang aktif di server</p></td>
 </tr>
 </tbody>
 </table>
@@ -516,13 +563,43 @@ document.write(`
 </section>
 </section>
 <hr class="docutils" />
-<section id="kontainerisasi-dengan-docker-docker-compose">
-<h2>2. Kontainerisasi dengan Docker &amp; Docker Compose<a class="headerlink" href="#kontainerisasi-dengan-docker-docker-compose" title="Link to this heading">#</a></h2>
-<p>Agar sistem berjalan konsisten di berbagai sistem operasi tanpa masalah konflik versi Python/PyTorch, aplikasi dikemas dalam <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> berbasis <strong><code class="docutils literal notranslate"><span class="pre">python:3.11-slim-bookworm</span></code></strong> dan <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>:</p>
+<section id="mode-jaga-lab-arsitektur-two-stage-computer-vision-ramah-suhu-esp32">
+<h2>2. Mode Jaga Lab — Arsitektur <em>Two-Stage Computer Vision</em> (Ramah Suhu ESP32)<a class="headerlink" href="#mode-jaga-lab-arsitektur-two-stage-computer-vision-ramah-suhu-esp32" title="Link to this heading">#</a></h2>
+<p>Pada iterasi awal, mode otomatis masih berupa <em>timer</em> sederhana setiap 5 detik yang langsung memotret dan mengklasifikasikan rak sepatu meskipun ruangan sedang kosong—atau justru memotret saat kaki/badan pengunjung masih menghalangi rak. Berdasarkan hasil evaluasi asistensi, mekanisme tersebut diperbarui menjadi <strong>Mode Jaga Lab berbasis deteksi kedatangan orang (<em>event-driven</em>)</strong> menggunakan arsitektur <strong>Two-Stage Computer Vision</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Tahap 1 — Deteksi Orang (<code class="docutils literal notranslate"><span class="pre">webapp/models/yolov8n.pt</span></code> di PC Server):</strong></p>
 <ul class="simple">
-<li><p>Menggunakan <strong>PyTorch CPU-only</strong> untuk menjaga ukuran <em>image</em> tetap ringkas.</p></li>
-<li><p>Menyertakan seluruh artefak model terlatih (<code class="docutils literal notranslate"><span class="pre">yolov8n-cls.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model2_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model21_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">pure_yolo_v2_best.pt</span></code>) dan sampel validasi di dalam container.</p></li>
-<li><p>Berjalan pada port <strong>8087</strong> dilengkapi <code class="docutils literal notranslate"><span class="pre">HEALTHCHECK</span></code> otomatis ke <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8087/api/health</span></code> setiap 30 detik.</p></li>
+<li><p>Menggunakan bobot <em>pretrained</em> <strong>YOLOv8n (COCO)</strong> khusus kelas <code class="docutils literal notranslate"><span class="pre">person</span></code> (<code class="docutils literal notranslate"><span class="pre">classes=[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">imgsz=320</span></code>, ambang batas default <code class="docutils literal notranslate"><span class="pre">35%</span></code>) yang dibundel lokal di proyek (~6,25 MB) sehingga berjalan <strong>100% luring (<em>offline</em>)</strong> tanpa perlu mencari dataset orang baru maupun melatih ulang.</p></li>
+<li><p><strong>Keamanan Termal ESP32-CAM (<em>Anti-Panas</em>):</strong> ESP32 tidak melakukan <em>video streaming</em> MJPEG (15–30 FPS) dan tidak menjalankan komputasi AI. PC Server hanya menarik 1 snapshot ringan tiap <strong>2 detik</strong> (0,5 FPS, ~50× lebih ringan daripada <em>streaming</em>), dan setiap 1 <em>tick</em> hanya memicu tepat 1 request <code class="docutils literal notranslate"><span class="pre">/capture</span></code> karena pratinjau UI dilayani ulang dari cache server (<code class="docutils literal notranslate"><span class="pre">/api/esp32/guard/frame</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Tahap 2 — Klasifikasi Sepatu (<code class="docutils literal notranslate"><span class="pre">Pure</span> <span class="pre">YOLO</span> <span class="pre">v2</span></code> / <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">2.1</span></code>) Setelah Orang Masuk Lab:</strong></p>
+<ul class="simple">
+<li><p>Saat orang terdeteksi di depan rak (ditampilkan <em>bounding box</em> kuning <code class="docutils literal notranslate"><span class="pre">Orang</span> <span class="pre">XX%</span></code> pada pratinjau), sistem <strong>menahan capture</strong> sampai orang selesai melepas sepatu dan masuk ke dalam lab (<code class="docutils literal notranslate"><span class="pre">person_count</span> <span class="pre">==</span> <span class="pre">0</span></code> selama jeda stabilisasi default <strong>3 detik</strong>).</p></li>
+<li><p>Klasifikasi sepatu dan pencatatan riwayat <strong>hanya dijalankan 1 kali per kejadian masuk</strong> pada foto rak yang sudah kosong dan bersih.</p></li>
+</ul>
+</li>
+</ol>
+<section id="pengaturan-operasional-pc-admin">
+<h3>Pengaturan Operasional PC Admin<a class="headerlink" href="#pengaturan-operasional-pc-admin" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Interval Cek ESP32:</strong> <code class="docutils literal notranslate"><span class="pre">1.5</span></code> / <code class="docutils literal notranslate"><span class="pre">2</span></code> <em>(default, aman &amp; dingin)</em> / <code class="docutils literal notranslate"><span class="pre">3</span></code> detik <em>(ekstra dingin)</em>.</p></li>
+<li><p><strong>Waktu Tunggu Orang Masuk (<em>Settling</em>):</strong> <code class="docutils literal notranslate"><span class="pre">2</span></code> / <code class="docutils literal notranslate"><span class="pre">3</span></code> <em>(default)</em> / <code class="docutils literal notranslate"><span class="pre">5</span></code> / <code class="docutils literal notranslate"><span class="pre">8</span></code> detik.</p></li>
+<li><p><strong>Cooldown Suara &amp; Re-trigger:</strong> <code class="docutils literal notranslate"><span class="pre">10</span></code> / <code class="docutils literal notranslate"><span class="pre">15</span></code> <em>(default)</em> / <code class="docutils literal notranslate"><span class="pre">30</span></code> detik agar peringatan tidak berulang terlalu cepat.</p></li>
+<li><p><strong>Sensitivitas Deteksi Orang:</strong> <code class="docutils literal notranslate"><span class="pre">30%</span></code> <em>(Tinggi)</em> / <code class="docutils literal notranslate"><span class="pre">35%</span></code> <em>(Normal)</em> / <code class="docutils literal notranslate"><span class="pre">45%</span></code> <em>(Ketat)</em>.</p></li>
+<li><p><strong>Output Suara Kompatibel Docker:</strong> Karena aplikasi berjalan di dalam container Docker Linux yang tidak terhubung langsung ke speaker host, pemutaran file MP3/WAV dan <em>Desktop Notification</em> dijalankan langsung melalui browser di <strong>PC Admin</strong> (otomatis membuka izin audio dan notifikasi saat tombol <strong>Mulai Mode Jaga Lab</strong> ditekan).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="kontainerisasi-dengan-docker-docker-compose-port-8087">
+<h2>3. Kontainerisasi dengan Docker &amp; Docker Compose (Port 8087)<a class="headerlink" href="#kontainerisasi-dengan-docker-docker-compose-port-8087" title="Link to this heading">#</a></h2>
+<p>Agar sistem mudah di-deploy dan berjalan konsisten di berbagai sistem operasi tanpa konflik versi Python/PyTorch, proyek menyediakan file <strong><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code></strong>, dan <strong><code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code></strong> di root proyek:</p>
+<ul class="simple">
+<li><p><strong>Base Image &amp; PyTorch CPU-Only:</strong> Berbasis <code class="docutils literal notranslate"><span class="pre">python:3.11-slim-bookworm</span></code> dengan pustaka sistem OpenCV (<code class="docutils literal notranslate"><span class="pre">libgl1</span></code>, <code class="docutils literal notranslate"><span class="pre">libglib2.0-0</span></code>, <code class="docutils literal notranslate"><span class="pre">libgomp1</span></code>, dll.) serta instalasi <code class="docutils literal notranslate"><span class="pre">torch</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">torchvision</span></code> versi <strong>CPU-only</strong> agar ukuran <em>image</em> tetap ringkas.</p></li>
+<li><p><strong>Kompatibilitas Serialisasi Model:</strong> <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> mengunci <code class="docutils literal notranslate"><span class="pre">scikit-learn==1.6.1</span></code> dan <code class="docutils literal notranslate"><span class="pre">numpy&gt;=2.0.0,&lt;3</span></code> sesuai format serialisasi berkas <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> (<code class="docutils literal notranslate"><span class="pre">numpy._core</span></code>) agar seluruh model bebas dari galat <em>unpickling</em>.</p></li>
+<li><p><strong>100% Siap Luring (<em>Offline-Ready</em>):</strong> Membundel seluruh artefak model sepatu (<code class="docutils literal notranslate"><span class="pre">yolov8n-cls.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model2_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">best_model21_ml.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">pure_yolo_v2_best.pt</span></code>), detektor orang Tahap 1 (<code class="docutils literal notranslate"><span class="pre">webapp/models/yolov8n.pt</span></code>), serta sampel validasi; <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> memangkas <em>build context</em> dari ~2,6 GB menjadi ~125 MB.</p></li>
+<li><p><strong>1 Port Terbuka &amp; Volume Persisten:</strong> Mengekspos 1 port saja (<strong><code class="docutils literal notranslate"><span class="pre">8087:8087</span></code></strong>) lengkap dengan <code class="docutils literal notranslate"><span class="pre">HEALTHCHECK</span></code> ke <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8087/api/health</span></code> setiap 30 detik, serta volume persisten <strong><code class="docutils literal notranslate"><span class="pre">shoesense_data:/app/webapp/data</span></code></strong> sehingga rekaman audio MP3/WAV dan log ketertiban harian (<code class="docutils literal notranslate"><span class="pre">guard_log.json</span></code>) tetap tersimpan saat container di-restart.</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Membangun dan menjalankan layanan ShoeSense di port 8087</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
@@ -531,27 +608,27 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 </section>
 <hr class="docutils" />
 <section id="integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">
-<h2>3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)<a class="headerlink" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal" title="Link to this heading">#</a></h2>
-<p>Integrasi perangkat keras di folder <code class="docutils literal notranslate"><span class="pre">esp32/</span></code> dirancang menggunakan arsitektur <strong>Pull Mode + Auto-Discovery</strong> agar firmware <strong>cukup di-flash satu kali</strong> ke papan <strong>ESP32-S3 CAM (OV2640)</strong> dan dapat langsung dipakai oleh banyak kelompok di laptop masing-masing tanpa memodifikasi kode Arduino maupun mengubah pengaturan Windows Firewall.</p>
+<h2>4. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)<a class="headerlink" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal" title="Link to this heading">#</a></h2>
+<p>Integrasi perangkat keras di folder <code class="docutils literal notranslate"><span class="pre">esp32/</span></code> dirancang menggunakan arsitektur <strong>Pull Mode + Auto-Discovery</strong> agar firmware <strong>cukup di-flash satu kali</strong> ke papan <strong>ESP32-CAM / ESP32-S3 CAM (OV2640/OV3660)</strong> dan dapat langsung dipakai tanpa memodifikasi kode Arduino maupun membuka port masuk di Windows Firewall.</p>
 <section id="tiga-jalur-koneksi-anti-gagal">
 <h3>Tiga Jalur Koneksi Anti-Gagal<a class="headerlink" href="#tiga-jalur-koneksi-anti-gagal" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
-<li><p><strong>Hotspot Bawaan ESP32 (<em>Access Point</em>)</strong>: ESP32 memancarkan Wi-Fi <code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code> dengan IP tetap <strong><code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code></strong>. Jalur ini kebal terhadap <em>Client Isolation</em> Wi-Fi kampus dan berjalan 100% luring (<em>offline</em>) karena inferensi terjadi di laptop.</p></li>
-<li><p><strong>UDP Broadcast Auto-Discovery (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>)</strong>: Saat ESP32 dan laptop berada di jaringan Wi-Fi kelas yang sama, tombol <strong>Cari Otomatis</strong> pada Web UI menemukan alamat IP terbaru secara instan.</p></li>
-<li><p><strong>mDNS Hostname (<code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code>)</strong>: Menyediakan alamat tetap yang mudah diingat meski IP DHCP berubah, disertai portal konfigurasi Wi-Fi tersimpan di NVS (<em>Non-Volatile Storage</em>) tanpa <em>flash</em> ulang.</p></li>
+<li><p><strong>Hotspot Bawaan ESP32 (<em>Access Point</em>)</strong>: ESP32 memancarkan Wi-Fi <code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code> dengan IP tetap <strong><code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code></strong>. Jalur ini kebal terhadap <em>Client Isolation</em> Wi-Fi kampus dan berjalan <strong>100% luring (<em>offline</em>)</strong> karena baik <code class="docutils literal notranslate"><span class="pre">yolov8n.pt</span></code> (Tahap 1) maupun model klasifikasi sepatu (Tahap 2) tersimpan lokal di PC/Docker.</p></li>
+<li><p><strong>UDP Broadcast Auto-Discovery (<code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">4210</span></code>)</strong>: Saat ESP32 dan laptop berada di jaringan Wi-Fi lab yang sama, tombol <strong>Cari Otomatis</strong> pada Web UI menemukan alamat IP terbaru secara instan.</p></li>
+<li><p><strong>mDNS Hostname (<code class="docutils literal notranslate"><span class="pre">shoesense-cam.local</span></code>)</strong>: Menyediakan alamat tetap meski IP DHCP berubah, disertai portal konfigurasi Wi-Fi tersimpan di NVS (<em>Non-Volatile Storage</em>) tanpa <em>flash</em> ulang.</p></li>
 </ol>
 </section>
 </section>
 <hr class="docutils" />
 <section id="ringkasan-evolusi-performa-lintas-iterasi">
-<h2>4. Ringkasan Evolusi Performa Lintas Iterasi<a class="headerlink" href="#ringkasan-evolusi-performa-lintas-iterasi" title="Link to this heading">#</a></h2>
-<p>Tabel berikut merangkum seluruh perjalanan eksperimen proyek <strong>Messy Shoe CV</strong> dari awal hingga tahap produksi:</p>
+<h2>5. Ringkasan Evolusi Performa Lintas Iterasi<a class="headerlink" href="#ringkasan-evolusi-performa-lintas-iterasi" title="Link to this heading">#</a></h2>
+<p>Tabel berikut merangkum seluruh perjalanan eksperimen model klasifikasi sepatu <strong>Messy Shoe CV</strong> dari awal hingga tahap produksi:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Iterasi</p></th>
 <th class="head text-left"><p>Pendekatan &amp; Representasi Fitur</p></th>
 <th class="head text-left"><p>Model Terbaik</p></th>
-<th class="head text-right"><p>Validasi CV (Train)</p></th>
+<th class="head text-right"><p>Validasi CV / Epoch</p></th>
 <th class="head text-right"><p>Holdout Asli (HP)</p></th>
 <th class="head text-right"><p>Simulasi Low-Res</p></th>
 <th class="head text-right"><p>Simulasi ESP32 (Blur+Abu)</p></th>
@@ -577,7 +654,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr class="row-even"><td class="text-left"><p><strong>Model 2.0 (ML)</strong></p></td>
 <td class="text-left"><p><strong>YOLOv8 Deep Embeddings (256-dim)</strong> + ML</p></td>
 <td class="text-left"><p>Logistic Regression</p></td>
-<td class="text-right"><p><strong>94,29% ± 3,12%</strong></p></td>
+<td class="text-right"><p><strong>94,29% ± 3,12%</strong> <em>(5-Fold CV)</em></p></td>
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
 <td class="text-right"><p>88,89%</p></td>
 <td class="text-right"><p>58,33%</p></td>
@@ -585,7 +662,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr class="row-odd"><td class="text-left"><p><strong>Pure YOLO v1</strong></p></td>
 <td class="text-left"><p><strong>End-to-End YOLOv8n-cls</strong> (158 train asli)</p></td>
 <td class="text-left"><p>YOLOv8n-cls</p></td>
-<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>97,2% – 100% <em>(val)</em></p></td>
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
 <td class="text-right"><p><strong>100,00%</strong></p></td>
 <td class="text-right"><p>61,11%</p></td>
@@ -599,9 +676,9 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Pure YOLO v2</strong></p></td>
-<td class="text-left"><p><strong>End-to-End YOLOv8n-cls</strong> fine-tuned pada 632 train multi-skenario</p></td>
+<td class="text-left"><p><strong>End-to-End YOLOv8n-cls</strong> fine-tuned pada 632 train multi-skenario (6 epoch)</p></td>
 <td class="text-left"><p><strong>YOLOv8n-cls v2</strong></p></td>
-<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong>97,22% – 100,00%</strong> <em>(top-1 val/epoch)</em></p></td>
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
 <td class="text-right"><p><strong>100,00%</strong> (36/36)</p></td>
@@ -609,26 +686,30 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 </tbody>
 </table>
 </div>
+<blockquote>
+<div><p><strong>Catatan Detektor Orang Tahap 1 (<code class="docutils literal notranslate"><span class="pre">yolov8n.pt</span></code>):</strong> Komponen deteksi kehadiran manusia pada <em>Mode Jaga Lab</em> menggunakan bobot <em>pretrained</em> resmi Ultralytics <strong>YOLOv8n (COCO)</strong> tanpa pelatihan ulang (patokan resmi COCO <code class="docutils literal notranslate"><span class="pre">val2017</span></code> sebesar <code class="docutils literal notranslate"><span class="pre">37,3%</span> <span class="pre">mAP50-95</span></code> pada 80 kelas, dijalankan khusus kelas <code class="docutils literal notranslate"><span class="pre">person</span></code> pada <code class="docutils literal notranslate"><span class="pre">imgsz=320</span></code>). Evaluasi akurasi <em>holdout</em> 100% di atas secara khusus mengukur performa <strong>Tahap 2 (klasifikasi kondisi susunan sepatu)</strong>.</p>
+</div></blockquote>
 </section>
 <hr class="docutils" />
 <section id="keterbatasan-rekomendasi-pengembangan-lanjutan">
-<h2>5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan<a class="headerlink" href="#keterbatasan-rekomendasi-pengembangan-lanjutan" title="Link to this heading">#</a></h2>
+<h2>6. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan<a class="headerlink" href="#keterbatasan-rekomendasi-pengembangan-lanjutan" title="Link to this heading">#</a></h2>
 <p>Meskipun hasil pada holdout test dan simulasi ESP32 mencapai akurasi 100%, beberapa keterbatasan penting perlu dicatat secara objektif:</p>
 <ol class="arabic simple">
 <li><p><strong>Ukuran Dataset Relatif Kecil (194 Citra Asli / 58 Grup)</strong>: Ukuran holdout test hanya 36 citra (13 grup unik). Meskipun pembagian bebas kebocoran grup (<em>Stratified Group Split</em>) telah ditegakkan, performa di lingkungan rak sepatu yang benar-benar baru (pencahayaan ekstrem, sudut kamera dari atas, jenis rak berbeda) tetap perlu diuji dengan dataset lapangan yang lebih besar.</p></li>
 <li><p><strong>Keberadaan 9 Grup Duplikat pada Dataset Mentah</strong>: Audit hash MD5 mendeteksi 19 berkas duplikat dalam kelas yang sama; pada pengumpulan data versi berikutnya, deduplikasi sebaiknya dilakukan sebelum pelatihan.</p></li>
-<li><p><strong>Evaluasi Kamera ESP32 Berbasis Simulasi Sintetis</strong>: Ketahanan Model 2.1 dibuktikan pada simulasi degradasi OV3660/OV2640 (<code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>). Langkah lanjutan yang disarankan adalah mengumpulkan minimal 100–200 foto langsung dari perangkat ESP32-S3 CAM nyata di lokasi rak sepatu sebagai set validasi lapangan (<em>real-world test set</em>).</p></li>
-<li><p><strong>Klasifikasi Tingkat Citra vs Deteksi Objek Sepatu</strong>: Sistem saat ini menilai kondisi keseluruhan rak (berantakan vs rapi). Apabila di masa depan diperlukan penghitungan jumlah sepatu atau penandaan posisi sepatu yang keluar dari rak, dataset perlu diberi anotasi <em>bounding box</em> kelas <code class="docutils literal notranslate"><span class="pre">shoe</span></code> agar Mode 2 YOLO Object Detection dapat diaktifkan.</p></li>
+<li><p><strong>Evaluasi Kamera ESP32 Berbasis Simulasi Sintetis</strong>: Ketahanan Model 2.1 dibuktikan pada simulasi degradasi OV3660/OV2640 (<code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>). Langkah lanjutan yang disarankan adalah mengumpulkan minimal 100–200 foto langsung dari perangkat ESP32-CAM nyata di lokasi rak sepatu lab sebagai set validasi lapangan (<em>real-world test set</em>).</p></li>
+<li><p><strong>Polling Kamera Tahap 1 vs Sensor Fisik Kehadiran</strong>: Meskipun polling 1 frame tiap 2 detik sudah jauh lebih ringan dibanding <em>video streaming</em>, kamera tetap bekerja ringan saat ruangan kosong. Untuk membuat beban kamera benar-benar 0% saat sepi, pengembangan lanjutan dapat menambahkan sensor fisik <strong>PIR (HC-SR501/AM312)</strong> atau <strong>Ultrasonik (HC-SR04)</strong> pada pin GPIO ESP32 sebagai pemicu kedatangan orang.</p></li>
+<li><p><strong>Klasifikasi Tingkat Citra vs Deteksi Objek Sepatu</strong>: Sistem saat ini menilai kondisi keseluruhan rak (berantakan vs rapi). Apabila di masa depan diperlukan penghitungan jumlah sepatu atau penandaan posisi sepatu yang keluar dari rak, dataset perlu diberi anotasi <em>bounding box</em> kelas <code class="docutils literal notranslate"><span class="pre">shoe</span></code>.</p></li>
 </ol>
 </section>
 <hr class="docutils" />
 <section id="kesimpulan-akhir">
-<h2>6. Kesimpulan Akhir<a class="headerlink" href="#kesimpulan-akhir" title="Link to this heading">#</a></h2>
+<h2>7. Kesimpulan Akhir<a class="headerlink" href="#kesimpulan-akhir" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><strong>Keterbatasan Fitur Handcrafted Terbukti Secara Empiris</strong>: Fitur tradisional warna RGB dan tekstur GLCM (Model 1.0, 14 fitur) maupun perluasannya dengan HOG dan LBP (Hybrid E5, 33 fitur) mencapai akurasi uji di kisaran <strong>71,79%–75,00%</strong>. Hal ini disebabkan warna dan tekstur lantai/rak yang sangat mirip antar kelas, sehingga informasi struktural dan orientasi objek sepatu tidak tertangkap optimal.</p></li>
-<li><p><strong>Pergeseran ke YOLOv8 Meningkatkan Akurasi Secara Dramatis</strong>: Memanfaatkan backbone <em>deep learning</em> <strong>YOLOv8n-cls</strong>—baik melalui ekstraksi 256 <em>deep latent embeddings</em> + Logistic Regression (<strong>Model 2.0</strong>, ukuran classifier hanya ~9,5 KB) maupun pelatihan <em>end-to-end</em> (<strong>Pure YOLO v1</strong>)—meningkatkan akurasi holdout test (36 citra bebas <em>data leakage</em>) menjadi <strong>100,00% (Precision 100%, Recall 100%, F1 100%)</strong>.</p></li>
-<li><p><strong>Adaptasi <em>Domain Shift</em> Sangat Krusial untuk Deployment IoT</strong>: Pengujian silang membuktikan bahwa model yang sempurna pada foto ponsel (100%) dapat anjlok drastis ke <strong>58,33%–61,11%</strong> saat menerima foto buram, beresolusi rendah, dan berona pucat khas kamera ESP32-CAM. Pelatihan ulang dengan simulasi 4 skenario degradasi pada <strong>Model 2.1 ML (SVM RBF C=2.0)</strong> dan <strong>Pure YOLO v2</strong> berhasil memulihkan ketahanan ke <strong>100,00%</strong> di seluruh skenario (<code class="docutils literal notranslate"><span class="pre">val_orig</span></code>, <code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, dan <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>) tanpa mengorbankan performa pada foto tajam.</p></li>
-<li><p><strong>Sistem Siap Pakai <em>End-to-End</em></strong>: Seluruh hasil pemodelan berhasil diintegrasikan ke dalam aplikasi web <strong>ShoeSense (FastAPI + Docker port 8087)</strong> dan firmware universal <strong>ESP32-S3 CAM (Pull Mode + Auto-Discovery)</strong>, sehingga proyek tidak berhenti pada eksperimen notebook melainkan terwujud menjadi purwarupa sistem pemantau kerapian rak sepatu otomatis yang utuh.</p></li>
+<li><p><strong>Pergeseran ke YOLOv8 Meningkatkan Akurasi Secara Dramatis</strong>: Memanfaatkan backbone <em>deep learning</em> <strong>YOLOv8n-cls</strong>—baik melalui ekstraksi 256 <em>deep latent embeddings</em> + Logistic Regression (<strong>Model 2.0</strong>, CV <strong>94,29%</strong>, ukuran classifier ~9,5 KB) maupun pelatihan <em>end-to-end</em> (<strong>Pure YOLO v1</strong>)—meningkatkan akurasi holdout test (36 citra bebas <em>data leakage</em>) menjadi <strong>100,00% (Precision 100%, Recall 100%, F1 100%)</strong>.</p></li>
+<li><p><strong>Adaptasi <em>Domain Shift</em> Sangat Krusial untuk Deployment IoT</strong>: Pengujian silang membuktikan bahwa model yang sempurna pada foto ponsel (100%) dapat anjlok drastis ke <strong>58,33%–61,11%</strong> saat menerima foto buram, beresolusi rendah, dan berona pucat khas kamera ESP32-CAM. Pelatihan ulang dengan simulasi 4 skenario degradasi pada <strong>Model 2.1 ML (SVM RBF C=2.0, CV 92,90%)</strong> dan <strong>Pure YOLO v2 (val/epoch 97,22%–100,00%)</strong> berhasil memulihkan ketahanan ke <strong>100,00%</strong> di seluruh skenario (<code class="docutils literal notranslate"><span class="pre">val_orig</span></code>, <code class="docutils literal notranslate"><span class="pre">val_lowres</span></code>, dan <code class="docutils literal notranslate"><span class="pre">val_esp32</span></code>) tanpa mengorbankan performa pada foto tajam.</p></li>
+<li><p><strong>Sistem Siap Pakai &amp; Bermanfaat Nyata untuk Operasional Lab</strong>: Seluruh pipeline berhasil diintegrasikan ke dalam <strong>ShoeSense (FastAPI + Docker port 8087)</strong> dan <strong>ESP32-CAM Universal</strong> dengan <strong>Mode Jaga Lab (<em>Two-Stage CV</em>: deteksi orang masuk → tunggu area kosong → klasifikasi sepatu)</strong>, <strong>notifikasi suara rekaman MP3/WAV &amp; Desktop Notification di PC Admin</strong>, serta <strong>statistik kerapian harian &amp; ekspor laporan CSV</strong>, sehingga proyek benar-benar memberi dampak nyata bagi ketertiban ruang laboratorium.</p></li>
 </ol>
 </section>
 </section>
@@ -693,14 +774,18 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-endpoint-rest-api">1.2 Daftar Endpoint REST API</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose">2. Kontainerisasi dengan Docker &amp; Docker Compose</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">3. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-jaga-lab-arsitektur-two-stage-computer-vision-ramah-suhu-esp32">2. Mode Jaga Lab — Arsitektur <em>Two-Stage Computer Vision</em> (Ramah Suhu ESP32)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pengaturan-operasional-pc-admin">Pengaturan Operasional PC Admin</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kontainerisasi-dengan-docker-docker-compose-port-8087">3. Kontainerisasi dengan Docker &amp; Docker Compose (Port 8087)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-iot-esp32-s3-cam-flash-1x-universal">4. Integrasi Perangkat Keras IoT — ESP32-S3 CAM (Flash 1x Universal)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tiga-jalur-koneksi-anti-gagal">Tiga Jalur Koneksi Anti-Gagal</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">4. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">5. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">6. Kesimpulan Akhir</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-performa-lintas-iterasi">5. Ringkasan Evolusi Performa Lintas Iterasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan-rekomendasi-pengembangan-lanjutan">6. Keterbatasan &amp; Rekomendasi Pengembangan Lanjutan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-akhir">7. Kesimpulan Akhir</a></li>
 </ul>
   </nav></div>
 
